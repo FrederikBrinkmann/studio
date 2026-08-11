@@ -12,16 +12,28 @@ export async function POST(request: Request) {
       );
     }
 
+    // Credentials aus Umgebungsvariablen laden
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
+
+    if (!smtpUser || !smtpPass) {
+      console.error('SMTP_USER oder SMTP_PASS nicht gesetzt');
+      return Response.json(
+        { error: 'Serverkonfiguration fehlerhaft' },
+        { status: 500 }
+      );
+    }
+
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || '25'),
-      secure: false,
+      host: 'smtp.ionos.com',
+      port: 465,
+      secure: true,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: smtpUser,
+        pass: smtpPass,
       },
       tls: {
-        rejectUnauthorized: false, // Self-signed certificate akzeptieren
+        rejectUnauthorized: false,
       },
     });
 
@@ -31,9 +43,17 @@ export async function POST(request: Request) {
       process.env.RECIPIENT_EMAIL_2,
     ].filter(Boolean);
 
-    // Email versendet
+    if (recipients.length === 0) {
+      console.error('Keine Empfänger konfiguriert');
+      return Response.json(
+        { error: 'Keine Empfänger konfiguriert' },
+        { status: 500 }
+      );
+    }
+
+    // Email versenden
     await transporter.sendMail({
-      from: process.env.SMTP_USER,
+      from: smtpUser,                        // ✅ jetzt ein String
       to: recipients.join(', '),
       subject: `Neue Anfrage von ${name} - ${company}`,
       html: `
