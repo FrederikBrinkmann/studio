@@ -34,6 +34,14 @@ export default function Cases() {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+                {study.url && (
+                  <a
+                    href={study.url}
+                    className="mt-4 inline-block text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    Projekt ansehen: {study.title}
+                  </a>
+                )}
               </CardContent>
             </Card>
           ))}

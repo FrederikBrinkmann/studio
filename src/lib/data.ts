@@ -73,6 +73,17 @@ export const teamMembers = [
 
 export const caseStudies = [
   {
+    title: "Don's Café & Bistro in Kiel",
+    description:
+      'Aktuelles Projekt: ein Prototyp für Catering und digitale Bestellungen.',
+    points: [
+      'Catering-Konfigurator für Bestellungen',
+      'Vollautomatisierte Buchungs- und Bestellabwicklung',
+      'Automatische Rechnungserstellung',
+    ],
+    url: 'https://mail.raum5.tech/',
+  },
+  {
     title: 'Prozessoptimierung im Gesundheitssektor',
     description:
       'Entwicklung einer digitalen Plattform zur Automatisierung und Echtzeit-Überwachung klinischer Abläufe für ein führendes Medizintechnik-Unternehmen.',
