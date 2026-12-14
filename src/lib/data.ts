@@ -81,7 +81,7 @@ export const caseStudies = [
       'Vollautomatisierte Buchungs- und Bestellabwicklung',
       'Automatische Rechnungserstellung',
     ],
-    url: 'https://mail.raum5.tech/',
+    url: '/dons/',
   },
   {
     title: 'Prozessoptimierung im Gesundheitssektor',

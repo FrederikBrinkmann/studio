@@ -15,12 +15,12 @@ function escapeHtml(value: string) {
 
 export async function POST(request: Request) {
   try {
-    const { name, company, email, message } = await request.json();
+    const { name, company, email, message, introCall } = await request.json();
 
     // Validierung
     if (![name, company, email, message].every(
       (value) => typeof value === 'string' && value.trim()
-    )) {
+    ) || (introCall !== undefined && typeof introCall !== 'boolean')) {
       return Response.json(
         { error: 'Alle Felder sind erforderlich' },
         { status: 400 }
@@ -55,6 +55,7 @@ export async function POST(request: Request) {
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Unternehmen:</strong> ${escapeHtml(company)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Intro-Call gewünscht:</strong> ${introCall ? 'Ja' : 'Nein'}</p>
         <p><strong>Nachricht:</strong></p>
         <p>${escapeHtml(message).replace(/\r?\n/g, '<br>')}</p>
       `,
