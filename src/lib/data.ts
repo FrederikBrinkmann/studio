@@ -84,6 +84,17 @@ export const caseStudies = [
     url: '/dons/',
   },
   {
+    title: 'RAUM5 Rechnung',
+    description:
+      'Ein Projekt zur Erstellung und technischen Prüfung von E-Rechnungen.',
+    points: [
+      'E-Rechnungen im XRechnung-Format erstellen',
+      'Angaben aus eigenen PDF-Rechnungen übertragen',
+      'Rechnungsangaben prüfen und technisch validieren',
+    ],
+    url: '/rechnungen/',
+  },
+  {
     title: 'Prozessoptimierung im Gesundheitssektor',
     description:
       'Entwicklung einer digitalen Plattform zur Automatisierung und Echtzeit-Überwachung klinischer Abläufe für ein führendes Medizintechnik-Unternehmen.',
