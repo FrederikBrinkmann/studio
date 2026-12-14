@@ -48,16 +48,18 @@ export default function Datenschutz() {
           Unternehmen, Ihre E-Mail-Adresse und Ihre Nachricht zur Bearbeitung
           Ihrer Anfrage. Das Formular übermittelt die Angaben an unseren Server;
           dieser leitet sie per E-Mail an uns weiter. Für die E-Mail-Verarbeitung
-          nutzen wir IONOS. Auch bei einer direkten E-Mail verarbeiten wir die
-          von Ihnen übermittelten Daten zur Bearbeitung Ihrer Anfrage.
+          nutzen wir IONOS. Der genaue Umfang der Verarbeitung durch den
+          E-Mail-Anbieter und mögliche Übermittlungen in Drittländer sind noch
+          zu prüfen. Auch bei einer direkten E-Mail verarbeiten wir die von
+          Ihnen übermittelten Daten zur Bearbeitung Ihrer Anfrage.
         </p>
         <p>
           Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO,
           soweit Ihre Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen
           gerichtet ist, ansonsten auf Grundlage unseres berechtigten Interesses
-          an der Bearbeitung von Anfragen nach Art. 6 Abs. 1 lit. f DSGVO. Wir
-          bewahren Anfragen so lange auf, wie dies für ihre Bearbeitung
-          erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.
+          an der Bearbeitung von Anfragen nach Art. 6 Abs. 1 lit. f DSGVO. Die
+          konkrete Speicherdauer für Anfragen und gegebenenfalls geltende
+          Aufbewahrungspflichten sind noch zu prüfen.
         </p>
 
         <h2>Google Fonts</h2>
