@@ -1,9 +1,9 @@
 export const navLinks = [
-  { href: '#services', label: 'Services' },
-  { href: '#cases', label: 'Use Cases' },
-  { href: '#about', label: 'Über RAUM5' },
-  { href: '#approach', label: 'Vorgehen' },
-  { href: '#contact', label: 'Kontakt' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#cases', label: 'Use Cases' },
+  { href: '/#about', label: 'Über RAUM5' },
+  { href: '/#approach', label: 'Vorgehen' },
+  { href: '/#contact', label: 'Kontakt' },
 ];
 
 export const services = [
@@ -72,6 +72,17 @@ export const teamMembers = [
 ];
 
 export const caseStudies = [
+  {
+    title: "Don's Café & Bistro in Kiel",
+    description:
+      'Aktuelles Projekt: ein Prototyp für Catering und digitale Bestellungen.',
+    points: [
+      'Catering-Konfigurator für Bestellungen',
+      'Vollautomatisierte Buchungs- und Bestellabwicklung',
+      'Automatische Rechnungserstellung',
+    ],
+    url: 'https://mail.raum5.tech/',
+  },
   {
     title: 'Prozessoptimierung im Gesundheitssektor',
     description:

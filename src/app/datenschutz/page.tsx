@@ -1,4 +1,3 @@
-
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,13 +10,13 @@ export default function Datenschutz() {
       <h1 className="text-3xl font-bold mb-4">Datenschutzerklärung</h1>
       <div className="prose prose-invert">
         <p>
-          Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Nachfolgend
-          möchten wir Sie über den Umgang mit Ihren Daten aufklären.
+          Hier informieren wir Sie darüber, wie personenbezogene Daten bei der
+          Nutzung dieser Website verarbeitet werden.
         </p>
 
-        <h2>Verantwortliche Stelle</h2>
+        <h2>Verantwortliche</h2>
         <p>
-          Martin Brucker & Frederik Brinkmann
+          Martin Brucker &amp; Frederik Brinkmann
           <br />
           Feldstraße 38
           <br />
@@ -30,57 +29,82 @@ export default function Datenschutz() {
           <a href="mailto:fredfred@raum5.tech">fredfred@raum5.tech</a>
         </p>
 
-        <h2>Server-Logfiles</h2>
+        <h2>Bereitstellung der Website</h2>
         <p>
-          Unser Webserver (nginx) speichert bei jedem Zugriff auf unsere Website
-          automatisch Informationen in sogenannten Server-Logfiles. Dies sind:
-        </p>
-        <ul>
-          <li>IP-Adresse des anfragenden Rechners</li>
-          <li>Datum und Uhrzeit der Anfrage</li>
-          <li>Name und URL der abgerufenen Datei</li>
-          <li>Website, von der aus der Zugriff erfolgt (Referrer-URL)</li>
-          <li>Verwendeter Browser und ggf. das Betriebssystem Ihres Rechners</li>
-        </ul>
-        <p>
-          Die Speicherung dieser Daten erfolgt aus Gründen der technischen
-          Sicherheit, insbesondere zur Abwehr von Angriffsversuchen auf unseren
-          Webserver. Ein Rückschluss auf einzelne Personen ist uns anhand dieser
-          Daten nicht möglich.
+          Wir betreiben die Website auf eigener Infrastruktur in unserem Büro.
+          Beim Aufruf werden technisch notwendige Verbindungsdaten, insbesondere
+          Ihre IP-Adresse, übertragen, damit die angeforderten Inhalte an Ihr
+          Gerät ausgeliefert werden können. Die Anwendung selbst führt keine
+          Zugriffsliste mit IP-Adressen. Ob und wie lange Daten auf anderen
+          Infrastrukturkomponenten gespeichert werden, ist noch zu prüfen.
+          Die Verarbeitung zur Bereitstellung und zum sicheren Betrieb erfolgt
+          auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes
+          Interesse ist der sichere Betrieb der Website.
         </p>
 
-        <h2>Kontaktformular</h2>
+        <h2>Kontaktaufnahme</h2>
         <p>
-          Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre
-          Angaben aus dem Anfrageformular inklusive der von Ihnen dort
-          angegebenen Kontaktdaten (Name, E-Mail-Adresse, etc.) zwecks
-          Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns
-          gespeichert. Diese Daten werden per E-Mail an uns weitergeleitet und
-          nicht auf dem Webserver gespeichert. Eine Weitergabe dieser Daten an
-          Dritte findet ohne Ihre Einwilligung nicht statt.
+          Wenn Sie das Kontaktformular nutzen, verarbeiten wir Ihren Namen, Ihr
+          Unternehmen, Ihre E-Mail-Adresse und Ihre Nachricht zur Bearbeitung
+          Ihrer Anfrage. Das Formular übermittelt die Angaben an unseren Server;
+          dieser leitet sie per E-Mail an uns weiter. Für die E-Mail-Verarbeitung
+          nutzen wir IONOS. Der genaue Umfang der Verarbeitung durch den
+          E-Mail-Anbieter und mögliche Übermittlungen in Drittländer sind noch
+          zu prüfen. Auch bei einer direkten E-Mail verarbeiten wir die von
+          Ihnen übermittelten Daten zur Bearbeitung Ihrer Anfrage.
+        </p>
+        <p>
+          Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO,
+          soweit Ihre Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen
+          gerichtet ist, ansonsten auf Grundlage unseres berechtigten Interesses
+          an der Bearbeitung von Anfragen nach Art. 6 Abs. 1 lit. f DSGVO. Die
+          konkrete Speicherdauer für Anfragen und gegebenenfalls geltende
+          Aufbewahrungspflichten sind noch zu prüfen.
         </p>
 
-        <h2>Cookies</h2>
+        <h2>Google Fonts</h2>
         <p>
-          Unsere Website verwendet keine Cookies.
+          Diese Website lädt Schriftarten von Google Fonts. Dabei verbindet sich
+          Ihr Browser mit Servern von Google und übermittelt insbesondere Ihre
+          IP-Adresse und technische Anfragedaten. Anbieter ist Google Ireland
+          Limited; eine Verarbeitung durch Google in Drittländern, insbesondere
+          den USA, ist möglich. Die Einbindung dient einer einheitlichen
+          Darstellung der Website und erfolgt auf Grundlage unseres berechtigten
+          Interesses nach Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen
+          finden Sie in der{" "}
+          <a href="https://policies.google.com/privacy?hl=de">
+            Datenschutzerklärung von Google
+          </a>.
         </p>
 
-        <h2>Tracking und externe Dienste</h2>
+        <h2>OpenStreetMap</h2>
         <p>
-          Wir verwenden keine Tracking-Tools und keine externen Dienste, die
-          personenbezogene Daten verarbeiten. Ihre Privatsphäre bleibt
-          vollumfänglich geschützt.
+          Auf der Impressumsseite ist eine Karte von OpenStreetMap eingebunden.
+          Beim Aufruf dieser Seite verbindet sich Ihr Browser mit
+          openstreetmap.org und übermittelt insbesondere Ihre IP-Adresse und
+          technische Anfragedaten. Die Einbindung dient der Darstellung unseres
+          Standorts und erfolgt auf Grundlage unseres berechtigten Interesses
+          nach Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen bietet die{" "}
+          <a href="https://osmfoundation.org/wiki/Privacy_Policy">
+            Datenschutzerklärung der OpenStreetMap Foundation
+          </a>.
         </p>
 
-        <h2>Ihre Betroffenenrechte</h2>
+        <h2>Externe Links</h2>
         <p>
-          Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen (DSGVO)
-          jederzeit das Recht auf unentgeltliche Auskunft über Ihre bei uns
-          gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger
-          und den Zweck der Datenverarbeitung und ggf. ein Recht auf
-          Berichtigung, Sperrung oder Löschung dieser Daten. Hierzu sowie zu
-          weiteren Fragen zum Thema personenbezogene Daten können Sie sich
-          jederzeit unter der im Impressum angegebenen Adresse an uns wenden.
+          Beim Öffnen eines Links zu einer anderen Website gelten die
+          Datenschutzhinweise des jeweiligen Anbieters.
+        </p>
+
+        <h2>Ihre Rechte</h2>
+        <p>
+          Sie haben unter den gesetzlichen Voraussetzungen das Recht auf
+          Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und
+          Datenübertragbarkeit sowie das Recht, einer Verarbeitung zu
+          widersprechen. Eine erteilte Einwilligung können Sie jederzeit für die
+          Zukunft widerrufen. Zudem haben Sie das Recht, sich bei einer
+          Datenschutzaufsichtsbehörde zu beschweren. Für Anfragen zu Ihren
+          Rechten wenden Sie sich bitte an die oben genannten Kontaktdaten.
         </p>
       </div>
     </div>

@@ -1,27 +1,41 @@
 import nodemailer from 'nodemailer';
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => {
+    switch (character) {
+      case '&': return '&amp;';
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '"': return '&quot;';
+      case "'": return '&#39;';
+      default: return character;
+    }
+  });
+}
+
 export async function POST(request: Request) {
   try {
     const { name, company, email, message } = await request.json();
 
     // Validierung
-    if (!name || !company || !email || !message) {
+    if (![name, company, email, message].every(
+      (value) => typeof value === 'string' && value.trim()
+    )) {
       return Response.json(
         { error: 'Alle Felder sind erforderlich' },
         { status: 400 }
       );
     }
 
+    const port = parseInt(process.env.SMTP_PORT || '25', 10);
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || '25'),
-      secure: false,
+      port,
+      secure: port === 465,
+      requireTLS: true,
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
-      },
-      tls: {
-        rejectUnauthorized: false, // Self-signed certificate akzeptieren
       },
     });
 
@@ -38,11 +52,11 @@ export async function POST(request: Request) {
       subject: `Neue Anfrage von ${name} - ${company}`,
       html: `
         <h2>Neue Kontaktanfrage</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Unternehmen:</strong> ${company}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Unternehmen:</strong> ${escapeHtml(company)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Nachricht:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <p>${escapeHtml(message).replace(/\r?\n/g, '<br>')}</p>
       `,
     });
 

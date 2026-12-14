@@ -37,7 +37,7 @@ export default function Header() {
       )}
     >
       <div className="container-max flex h-20 items-center justify-between px-6">
-        <Link href="#home" className="flex items-center" onClick={closeMenu}>
+        <Link href="/#home" className="flex items-center" onClick={closeMenu}>
           <Raum5Logo className="h-7 w-auto text-foreground" />
         </Link>
 
