@@ -50,11 +50,14 @@ export default function Datenschutz() {
           Das Formular übermittelt die Angaben an unseren Server; dieser
           leitet sie über einen lokal zugriffsbeschränkten Relay an die
           Matrix-API und unseren privaten RAUM5-Kontaktraum auf dem
-          konfigurierten Matrix-Homeserver weiter. Zugriff
-          auf die Nachricht haben die Mitglieder dieses Raums. Der Raum ist
-          nicht Ende-zu-Ende-verschlüsselt. Anbieter, Serverstandort und
-          mögliche Drittlandübermittlungen des Homeservers sowie die dortige
-          Speicherdauer sind noch zu prüfen. Die Anwendung speichert die
+          konfigurierten Matrix-Homeserver weiter. Das Relay verschlüsselt die
+          Nachricht vor dem Versand Ende-zu-Ende; wenn es die Verschlüsselung
+          nicht bestätigen kann, wird die Anfrage nicht als zugestellt
+          gemeldet. Das Relay verarbeitet die Angaben dazu vorübergehend im
+          Arbeitsspeicher. Nur Mitglieder des Raums können die verschlüsselte
+          Nachricht entschlüsseln. Anbieter, Serverstandort und mögliche
+          Drittlandübermittlungen des Homeservers sowie die Speicherdauer der
+          Nachrichten im Raum sind noch zu prüfen. Die Website speichert die
           Kontaktangaben nicht zusätzlich; zur Missbrauchsabwehr hält sie
           höchstens 15 Minuten eine mit einem flüchtigen Schlüssel
           pseudonymisierte Kennung der IP-Adresse im Arbeitsspeicher. Auch bei

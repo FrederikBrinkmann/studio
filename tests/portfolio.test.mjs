@@ -19,5 +19,5 @@ test('homepage presents the portfolio and keeps its contact actions', async () =
   assert.match(html, /href="#contact"[^>]*>Projekt anfragen/);
   assert.match(html, /href="#contact"[^>]*>Intro-Call buchen/);
   assert.match(html, /privaten RAUM5-Matrix-Kontaktraum/);
-  assert.match(html, /nicht Ende-zu-Ende-verschlüsselt/);
+  assert.match(html, /Ende-zu-Ende-verschlüsselt/);
 });

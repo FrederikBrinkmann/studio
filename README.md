@@ -27,9 +27,12 @@ Mount the directory containing the relay socket read-only into Studio. Restrict
 the socket to a dedicated group that includes only the relay and Studio
 container, and do not expose a TCP port. The relay contract is `POST /v1/contact`
 with JSON `{name, company, email, message, introCall}` and an `Idempotency-Key`
-header. It returns HTTP 202 with `{"accepted":true}` only after Matrix accepts
-the message; the relay must deduplicate repeated idempotency keys. Use an
-invite-only, unencrypted room and verify its members before enabling delivery.
+header. It returns HTTP 202 with `{"accepted":true,"encrypted":true}` only after the
+relay confirms Matrix accepted an `m.room.encrypted` event; Studio fails closed
+if encryption is not explicitly confirmed. The relay must deduplicate repeated
+idempotency keys and never fall back to plaintext. Use an invite-only,
+end-to-end-encrypted room and verify its members and key distribution before
+enabling delivery.
 
 The contact endpoint validates fields and size, has an in-memory per-IP limit
 of five submissions per 15 minutes, bounds relay request timeouts/retries, and

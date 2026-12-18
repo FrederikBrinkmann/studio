@@ -50,7 +50,7 @@ async function createRelay(t, handler) {
 
 function accept(response) {
   response.writeHead(202, { 'Content-Type': 'application/json' });
-  response.end('{"accepted":true}');
+  response.end('{"accepted":true,"encrypted":true}');
 }
 
 function request(body, ip = randomUUID()) {
@@ -182,13 +182,16 @@ test('bounds relay retries and logs no submitted content or relay response on fa
   assert.ok(!logged.includes('synthetic failure'));
 });
 
-test('treats a relay response without explicit acceptance as a failure', async (t) => {
+test('rejects relay success unless end-to-end encryption is explicitly confirmed', async (t) => {
+  let calls = 0;
   const socketPath = await createRelay(t, (_request, response) => {
+    calls += 1;
     response.writeHead(202, { 'Content-Type': 'application/json' });
-    response.end('{"accepted":false}');
+    response.end('{"accepted":true,"encrypted":false}');
   });
   configure(t, socketPath);
   t.mock.method(console, 'error', () => {});
 
   assert.equal((await POST(request(payload))).status, 502);
+  assert.equal(calls, 1);
 });

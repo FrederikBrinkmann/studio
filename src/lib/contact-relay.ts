@@ -72,8 +72,8 @@ function sendOnce(
         response.on('end', () => {
           try {
             const result = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-            if (result.accepted !== true) {
-              reject(new ContactRelayDeliveryError(true));
+            if (result.accepted !== true || result.encrypted !== true) {
+              reject(new ContactRelayDeliveryError(false));
               return;
             }
             resolve();

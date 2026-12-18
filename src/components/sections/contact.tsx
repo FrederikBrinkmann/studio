@@ -91,9 +91,9 @@ export default function Contact() {
           Lassen Sie uns über Ihr nächstes Datenprojekt sprechen.
         </p>
         <p className="mx-auto mb-8 max-w-xl text-sm text-muted-foreground">
-          Ihre Angaben werden an unseren privaten RAUM5-Matrix-Kontaktraum
-          übermittelt. Der Raum ist nicht Ende-zu-Ende-verschlüsselt; bitte
-          senden Sie hier keine besonders vertraulichen Daten.
+          Ihre Angaben werden über einen lokalen Relay Ende-zu-Ende-verschlüsselt
+          an unseren privaten RAUM5-Matrix-Kontaktraum übermittelt. Bitte senden
+          Sie hier dennoch keine besonders vertraulichen Daten.
         </p>
         <Form {...form}>
           <form
