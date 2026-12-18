@@ -75,7 +75,8 @@ export const caseStudies = [
   {
     title: "Don's Café & Bistro in Kiel",
     description:
-      'Aktuelles Projekt: ein Prototyp für Catering und digitale Bestellungen. Die Website unter raum5.tech/dons/ wird vorbereitet.',
+      'Ein Prototyp für Catering und digitale Bestellungen. Das Webangebot wird vorbereitet.',
+    status: 'In Vorbereitung',
     points: [
       'Catering-Konfigurator für Bestellungen',
       'Vollautomatisierte Buchungs- und Bestellabwicklung',
@@ -88,6 +89,7 @@ export const caseStudies = [
     title: 'RAUM5 Rechnung',
     description:
       'Ein Projekt zur Erstellung und technischen Prüfung von E-Rechnungen. Die Vorschau ist zugriffsbeschränkt.',
+    status: 'Vorschau · nur Testdaten',
     points: [
       'E-Rechnungen im XRechnung-Format erstellen',
       'Angaben aus eigenen PDF-Rechnungen übertragen',

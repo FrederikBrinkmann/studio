@@ -19,6 +19,9 @@ export default function Hero() {
           <Button size="lg" variant="secondary" asChild>
             <Link href="#contact">Intro-Call buchen</Link>
           </Button>
+          <Button size="lg" variant="ghost" asChild>
+            <Link href="#cases">Portfolio ansehen</Link>
+          </Button>
         </div>
       </div>
     </section>
