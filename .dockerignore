@@ -6,9 +6,10 @@ node_modules
 # Next.js build output
 .next
 
-# Optional: VSCode, local env files
+# Local configuration must never enter the build context
 .vscode
-.env*.local
+.env*
+**/.env*
 
 # Git
 .git

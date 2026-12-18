@@ -1,4 +1,27 @@
 import nodemailer from 'nodemailer';
+import { z } from 'zod';
+
+const address = z.string().email();
+
+function smtpConfiguration() {
+  const host = process.env.SMTP_HOST?.trim();
+  const portValue = process.env.SMTP_PORT?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  const recipient1 = process.env.RECIPIENT_EMAIL_1?.trim();
+  const recipient2 = process.env.RECIPIENT_EMAIL_2?.trim();
+  const port = Number(portValue);
+
+  if (!host || !portValue || !/^\d+$/.test(portValue) ||
+      !Number.isInteger(port) || port < 1 || port > 65535 ||
+      !user || !address.safeParse(user).success || !pass?.trim() ||
+      !recipient1 || !address.safeParse(recipient1).success ||
+      (recipient2 && !address.safeParse(recipient2).success)) {
+    throw new Error('Ungültige SMTP-Konfiguration');
+  }
+
+  return { host, port, user, pass, recipients: [recipient1, recipient2].filter((value): value is string => Boolean(value)) };
+}
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
@@ -13,41 +36,47 @@ function escapeHtml(value: string) {
   });
 }
 
+function nonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
 export async function POST(request: Request) {
+  let body: unknown;
   try {
-    const { name, company, email, message, introCall } = await request.json();
+    body = await request.json();
+  } catch {
+    return Response.json({ error: 'Ungültige Anfrage' }, { status: 400 });
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return Response.json({ error: 'Ungültige Anfrage' }, { status: 400 });
+  }
+  const { name, company, email, message, introCall } = body as Record<string, unknown>;
 
-    // Validierung
-    if (![name, company, email, message].every(
-      (value) => typeof value === 'string' && value.trim()
-    ) || (introCall !== undefined && typeof introCall !== 'boolean')) {
-      return Response.json(
-        { error: 'Alle Felder sind erforderlich' },
-        { status: 400 }
-      );
-    }
+  if (!nonEmptyString(name) || !nonEmptyString(company) ||
+      !nonEmptyString(email) || !nonEmptyString(message) ||
+      (introCall !== undefined && typeof introCall !== 'boolean')) {
+    return Response.json(
+      { error: 'Alle Felder sind erforderlich' },
+      { status: 400 }
+    );
+  }
 
-    const port = parseInt(process.env.SMTP_PORT || '25', 10);
+  try {
+    const { host, port, user, pass, recipients } = smtpConfiguration();
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
+      host,
       port,
       secure: port === 465,
       requireTLS: true,
+      tls: { rejectUnauthorized: true },
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user,
+        pass,
       },
     });
 
-    // Empfänger aus ENV
-    const recipients = [
-      process.env.RECIPIENT_EMAIL_1,
-      process.env.RECIPIENT_EMAIL_2,
-    ].filter(Boolean);
-
-    // Email versendet
-    await transporter.sendMail({
-      from: process.env.SMTP_USER,
+    const result = await transporter.sendMail({
+      from: user,
       to: recipients.join(', '),
       subject: `Neue Anfrage von ${name} - ${company}`,
       html: `
@@ -61,12 +90,21 @@ export async function POST(request: Request) {
       `,
     });
 
+    if (result.rejected.length > 0) {
+      console.error('Mail-Fehler: Mindestens ein Empfänger wurde abgelehnt');
+      return Response.json({ error: 'Fehler beim Versenden der Email' }, { status: 500 });
+    }
+
     return Response.json({
       success: true,
       message: 'Email erfolgreich versendet',
     });
   } catch (error) {
-    console.error('Mail-Fehler:', error);
+    const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+    const knownCodes = ['EAUTH', 'ESOCKET', 'ETLS', 'ECONNECTION', 'ETIMEDOUT', 'EENVELOPE'];
+    console.error('Mail-Fehler:', error instanceof Error && error.message === 'Ungültige SMTP-Konfiguration'
+      ? 'Ungültige SMTP-Konfiguration'
+      : typeof code === 'string' && knownCodes.includes(code) ? code : 'SMTP-Versand fehlgeschlagen');
     return Response.json(
       { error: 'Fehler beim Versenden der Email' },
       { status: 500 }
