@@ -22,17 +22,20 @@ import { Checkbox } from '../ui/checkbox';
 const formSchema = z.object({
   name: z.string().min(2, {
     message: 'Name muss mindestens 2 Zeichen lang sein.',
-  }),
+  }).max(120),
   company: z.string().min(2, {
     message: 'Unternehmen muss mindestens 2 Zeichen lang sein.',
-  }),
+  }).max(160),
   email: z.string().email({
     message: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-  }),
+  }).max(254),
   message: z.string().min(10, {
     message: 'Ihre Nachricht muss mindestens 10 Zeichen lang sein.',
+  }).max(5000, {
+    message: 'Ihre Nachricht darf höchstens 5000 Zeichen lang sein.',
   }),
   introCall: z.boolean().default(false).optional(),
+  website: z.string().max(0).optional(),
 });
 
 export default function Contact() {
@@ -46,6 +49,7 @@ export default function Contact() {
       email: '',
       message: '',
       introCall: false,
+      website: '',
     },
   });
 
@@ -86,11 +90,28 @@ export default function Contact() {
         <p className="mb-12 text-center text-lg text-muted-foreground">
           Lassen Sie uns über Ihr nächstes Datenprojekt sprechen.
         </p>
+        <p className="mx-auto mb-8 max-w-xl text-sm text-muted-foreground">
+          Ihre Angaben werden an unseren privaten RAUM5-Matrix-Kontaktraum
+          übermittelt. Der Raum ist nicht Ende-zu-Ende-verschlüsselt; bitte
+          senden Sie hier keine besonders vertraulichen Daten.
+        </p>
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
             className="mx-auto max-w-xl space-y-8"
           >
+            <div
+              aria-hidden="true"
+              className="absolute -left-[10000px] h-px w-px overflow-hidden"
+            >
+              <label htmlFor="contact-website">Website</label>
+              <Input
+                id="contact-website"
+                autoComplete="off"
+                tabIndex={-1}
+                {...form.register('website')}
+              />
+            </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <FormField
                 control={form.control}
@@ -171,8 +192,13 @@ export default function Contact() {
                 </FormItem>
               )}
             />
-            <Button type="submit" size="lg" className="w-full">
-              Nachricht senden
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              disabled={form.formState.isSubmitting}
+            >
+              {form.formState.isSubmitting ? 'Wird übermittelt …' : 'Nachricht senden'}
             </Button>
           </form>
         </Form>

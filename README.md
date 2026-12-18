@@ -16,8 +16,31 @@ deploy that exact digest after its own checks. The container listens on port
 3000 and `GET /` is the readiness check. Publishing does not deploy to the
 server. For anonymous pulls, a package administrator must explicitly make the
 GHCR package public; repository visibility alone does not guarantee this.
-Production deployment remains blocked until SMTP authentication is fixed and
-verified. No server credentials belong in this repository.
+The contact form delivers submissions through a local relay to the private
+RAUM5 Matrix room. Configure `CONTACT_RELAY_SOCKET` with the absolute path of
+the relay's Unix socket in the protected server-side runtime environment; never
+put Matrix credentials or room IDs in Studio, this repository, or the client
+bundle. The relay is solely responsible for authenticating to Matrix and
+selecting the fixed contact room.
+
+Mount the directory containing the relay socket read-only into Studio. Restrict
+the socket to a dedicated group that includes only the relay and Studio
+container, and do not expose a TCP port. The relay contract is `POST /v1/contact`
+with JSON `{name, company, email, message, introCall}` and an `Idempotency-Key`
+header. It returns HTTP 202 with `{"accepted":true}` only after Matrix accepts
+the message; the relay must deduplicate repeated idempotency keys. Use an
+invite-only, unencrypted room and verify its members before enabling delivery.
+
+The contact endpoint validates fields and size, has an in-memory per-IP limit
+of five submissions per 15 minutes, bounds relay request timeouts/retries, and
+does not log submitted content. It retries transient relay failures at most once
+with the same idempotency key and a five-second timeout per attempt. Its
+`X-Real-IP` rate-limit key is held only as a
+pseudonymous hash in process memory; the reverse proxy must overwrite this
+header with the actual client address. Rate limiting is per process and is
+cleared on restart. The Matrix room retains submitted data according to its
+homeserver and room settings; confirm those settings and authorized room
+members before production use.
 
 The Docker build context uses an allowlist and excludes environment files,
 keys, certificates, secret directories and archives. CI checks the context

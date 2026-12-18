@@ -47,12 +47,19 @@ export default function Datenschutz() {
           Wenn Sie das Kontaktformular nutzen, verarbeiten wir Ihren Namen, Ihr
           Unternehmen, Ihre E-Mail-Adresse, Ihre Nachricht und gegebenenfalls
           Ihren Wunsch nach einem Intro-Call zur Bearbeitung Ihrer Anfrage.
-          Das Formular übermittelt die Angaben an unseren Server;
-          dieser leitet sie per E-Mail an uns weiter. Für die E-Mail-Verarbeitung
-          nutzen wir IONOS. Der genaue Umfang der Verarbeitung durch den
-          E-Mail-Anbieter und mögliche Übermittlungen in Drittländer sind noch
-          zu prüfen. Auch bei einer direkten E-Mail verarbeiten wir die von
-          Ihnen übermittelten Daten zur Bearbeitung Ihrer Anfrage.
+          Das Formular übermittelt die Angaben an unseren Server; dieser
+          leitet sie über einen lokal zugriffsbeschränkten Relay an die
+          Matrix-API und unseren privaten RAUM5-Kontaktraum auf dem
+          konfigurierten Matrix-Homeserver weiter. Zugriff
+          auf die Nachricht haben die Mitglieder dieses Raums. Der Raum ist
+          nicht Ende-zu-Ende-verschlüsselt. Anbieter, Serverstandort und
+          mögliche Drittlandübermittlungen des Homeservers sowie die dortige
+          Speicherdauer sind noch zu prüfen. Die Anwendung speichert die
+          Kontaktangaben nicht zusätzlich; zur Missbrauchsabwehr hält sie
+          höchstens 15 Minuten eine mit einem flüchtigen Schlüssel
+          pseudonymisierte Kennung der IP-Adresse im Arbeitsspeicher. Auch bei
+          einer direkten E-Mail verarbeiten wir die von Ihnen übermittelten
+          Daten zur Bearbeitung Ihrer Anfrage.
         </p>
         <p>
           Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO,
