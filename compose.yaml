@@ -1,0 +1,9 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - path: "${STUDIO_RUNTIME_ENV_FILE:?Set STUDIO_RUNTIME_ENV_FILE to an external runtime env file}"
+        format: raw
+    restart: unless-stopped
