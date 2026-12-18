@@ -1,6 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -40,6 +41,21 @@ const formSchema = z.object({
 
 export default function Contact() {
   const { toast } = useToast();
+  const [contactAvailable, setContactAvailable] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/contact', { cache: 'no-store', signal: controller.signal })
+      .then((response) =>
+        response.ok
+          ? (response.json() as Promise<{ available?: boolean }>)
+          : null,
+      )
+      .then((status) => setContactAvailable(status?.available === true))
+      .catch(() => setContactAvailable(false));
+
+    return () => controller.abort();
+  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -90,15 +106,17 @@ export default function Contact() {
         <p className="mb-12 text-center text-lg text-muted-foreground">
           Lassen Sie uns über Ihr nächstes Datenprojekt sprechen.
         </p>
-        <p className="mx-auto mb-8 max-w-xl text-sm text-muted-foreground">
-          Ihre Angaben werden über einen lokalen Relay Ende-zu-Ende-verschlüsselt
-          an unseren privaten RAUM5-Matrix-Kontaktraum übermittelt. Bitte senden
-          Sie hier dennoch keine besonders vertraulichen Daten.
-        </p>
+        {!contactAvailable && (
+          <p role="status" className="mx-auto max-w-xl text-center text-muted-foreground">
+            Das Kontaktformular ist derzeit nicht verfügbar. Nachrichten werden
+            nicht angenommen.
+          </p>
+        )}
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
             className="mx-auto max-w-xl space-y-8"
+            hidden={!contactAvailable}
           >
             <div
               aria-hidden="true"

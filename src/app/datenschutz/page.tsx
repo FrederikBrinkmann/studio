@@ -46,23 +46,17 @@ export default function Datenschutz() {
         <p>
           Wenn Sie das Kontaktformular nutzen, verarbeiten wir Ihren Namen, Ihr
           Unternehmen, Ihre E-Mail-Adresse, Ihre Nachricht und gegebenenfalls
-          Ihren Wunsch nach einem Intro-Call zur Bearbeitung Ihrer Anfrage.
-          Das Formular übermittelt die Angaben an unseren Server; dieser
-          leitet sie über einen lokal zugriffsbeschränkten Relay an die
-          Matrix-API und unseren privaten RAUM5-Kontaktraum auf dem
-          konfigurierten Matrix-Homeserver weiter. Das Relay verschlüsselt die
-          Nachricht vor dem Versand Ende-zu-Ende; wenn es die Verschlüsselung
-          nicht bestätigen kann, wird die Anfrage nicht als zugestellt
-          gemeldet. Das Relay verarbeitet die Angaben dazu vorübergehend im
-          Arbeitsspeicher. Nur Mitglieder des Raums können die verschlüsselte
-          Nachricht entschlüsseln. Anbieter, Serverstandort und mögliche
-          Drittlandübermittlungen des Homeservers sowie die Speicherdauer der
-          Nachrichten im Raum sind noch zu prüfen. Die Website speichert die
-          Kontaktangaben nicht zusätzlich; zur Missbrauchsabwehr hält sie
-          höchstens 15 Minuten eine mit einem flüchtigen Schlüssel
-          pseudonymisierte Kennung der IP-Adresse im Arbeitsspeicher. Auch bei
-          einer direkten E-Mail verarbeiten wir die von Ihnen übermittelten
-          Daten zur Bearbeitung Ihrer Anfrage.
+          Ihren Wunsch nach einem Intro-Call zur Bearbeitung Ihrer Anfrage. Das
+          Formular übermittelt die Angaben an unseren Webserver. Die
+          Kontaktzustellung ist derzeit nicht verfügbar; eine Zustellung über
+          Matrix ist noch nicht aktiviert. Eine künftige Matrix-Zustellung ist
+          nur über einen lokalen Relay vorgesehen, der Nachrichten vor dem
+          Versand Ende-zu-Ende verschlüsselt und ohne bestätigte Verschlüsselung
+          nicht zustellt. Anbieter, Serverstandort, mögliche
+          Drittlandübermittlungen und Speicherdauer einer späteren
+          Matrix-Zustellung werden vor ihrer Aktivierung geprüft. Auch bei einer
+          direkten E-Mail verarbeiten wir die von Ihnen übermittelten Daten zur
+          Bearbeitung Ihrer Anfrage.
         </p>
         <p>
           Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO,

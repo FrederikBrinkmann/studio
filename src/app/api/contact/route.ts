@@ -1,6 +1,7 @@
 import { consumeContactRateLimit } from '@/lib/contact-rate-limit';
 import {
   ContactRelayConfigurationError,
+  isContactRelayReady,
   sendContactToRelay,
 } from '@/lib/contact-relay';
 
@@ -67,6 +68,17 @@ function isContactInput(value: unknown): value is ContactInput & { website?: str
     input.message.length <= MAX_MESSAGE_LENGTH &&
     (input.introCall === undefined || typeof input.introCall === 'boolean') &&
     (input.website === undefined || typeof input.website === 'string')
+  );
+}
+
+export async function GET() {
+  const available = await isContactRelayReady();
+  return Response.json(
+    { available },
+    {
+      status: available ? 200 : 503,
+      headers: { 'Cache-Control': 'no-store' },
+    },
   );
 }
 

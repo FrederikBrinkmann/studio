@@ -23,6 +23,11 @@ put Matrix credentials or room IDs in Studio, this repository, or the client
 bundle. The relay is solely responsible for authenticating to Matrix and
 selecting the fixed contact room.
 
+Studio checks `GET /v1/health` on the same socket before displaying the form.
+The relay must return HTTP 200 with `{"ready":true,"encrypted":true}` only when
+the dedicated sender, encrypted room, and key distribution are ready; all other
+responses keep the form unavailable.
+
 Mount the directory containing the relay socket read-only into Studio. Restrict
 the socket to a dedicated group that includes only the relay and Studio
 container, and do not expose a TCP port. The relay contract is `POST /v1/contact`

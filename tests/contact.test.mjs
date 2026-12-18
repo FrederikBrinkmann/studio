@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import route from '../src/app/api/contact/route.ts';
 
-const { POST } = route;
+const { GET, POST } = route;
 
 const payload = {
   name: 'Testperson',
@@ -63,6 +63,41 @@ function request(body, ip = randomUUID()) {
     body: JSON.stringify(body),
   });
 }
+
+test('reports the contact form unavailable when the relay is not configured', async (t) => {
+  configure(t);
+
+  const response = await GET();
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { available: false });
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+});
+
+test('reports availability only when the relay confirms encrypted readiness', async (t) => {
+  const socketPath = await createRelay(t, (request, response) => {
+    assert.equal(request.method, 'GET');
+    assert.equal(request.url, '/v1/health');
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end('{"ready":true,"encrypted":true}');
+  });
+  configure(t, socketPath);
+
+  const response = await GET();
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { available: true });
+});
+
+test('keeps the contact form unavailable unless relay readiness confirms encryption', async (t) => {
+  const socketPath = await createRelay(t, (_request, response) => {
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end('{"ready":true,"encrypted":false}');
+  });
+  configure(t, socketPath);
+
+  const response = await GET();
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { available: false });
+});
 
 test('sends a validated contact to the private Unix-socket relay', async (t) => {
   let received;

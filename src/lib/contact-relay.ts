@@ -111,3 +111,62 @@ export async function sendContactToRelay(input: ContactMessage) {
 
   throw new ContactRelayDeliveryError(false);
 }
+
+export async function isContactRelayReady() {
+  let socketPath: string;
+  try {
+    socketPath = getSocketPath();
+  } catch {
+    return false;
+  }
+
+  return new Promise<boolean>((resolve) => {
+    let settled = false;
+    const finish = (ready: boolean) => {
+      if (settled) return;
+      settled = true;
+      resolve(ready);
+    };
+
+    const request = httpRequest(
+      {
+        socketPath,
+        path: '/v1/health',
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      },
+      (response) => {
+        if (response.statusCode !== 200) {
+          response.resume();
+          finish(false);
+          return;
+        }
+
+        const chunks: Buffer[] = [];
+        let size = 0;
+        response.on('data', (chunk: Buffer) => {
+          size += chunk.byteLength;
+          if (size > MAX_RESPONSE_BYTES) {
+            response.destroy();
+            finish(false);
+            return;
+          }
+          chunks.push(chunk);
+        });
+        response.on('error', () => finish(false));
+        response.on('end', () => {
+          try {
+            const result = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+            finish(result.ready === true && result.encrypted === true);
+          } catch {
+            finish(false);
+          }
+        });
+      },
+    );
+
+    request.on('error', () => finish(false));
+    request.end();
+  });
+}
