@@ -7,11 +7,13 @@ test('homepage presents the portfolio and keeps its contact actions', async () =
   const html = await response.text();
 
   assert.match(html, /Portfolio &amp; Use Cases/);
-  assert.match(html, /In Vorbereitung/);
+  assert.match(html, /Ein Prototyp für Catering und digitale Bestellungen\./);
+  assert.doesNotMatch(html, /In Vorbereitung|Das Webangebot wird vorbereitet/);
   assert.match(html, /Vorschau · nur Testdaten/);
-  assert.match(html, /href="https:\/\/www\.instagram\.com\/dons\.cafe\.bistro\/\?hl=en"/);
+  assert.match(html, /href="https:\/\/raum5\.tech\/dons\/"[^>]*>Don&#x27;s Café: Prototyp öffnen/);
   assert.match(html, /href="https:\/\/raum5\.tech\/rechnungen\/"/);
-  assert.doesNotMatch(html, /href="https:\/\/raum5\.tech\/dons/);
+  assert.match(html, /Die Vorschau ist zugriffsbeschränkt\./);
+  assert.match(html, /RAUM5 Rechnung: zugriffsbeschränkte Vorschau/);
   assert.match(html, /Prozessoptimierung im Gesundheitssektor/);
   assert.match(html, /href="#cases"[^>]*>Portfolio ansehen/);
   assert.match(html, /href="#contact"[^>]*>Projekt anfragen/);

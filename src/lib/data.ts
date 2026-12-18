@@ -75,15 +75,15 @@ export const caseStudies = [
   {
     title: "Don's Café & Bistro in Kiel",
     description:
-      'Ein Prototyp für Catering und digitale Bestellungen. Das Webangebot wird vorbereitet.',
-    status: 'In Vorbereitung',
+      'Ein Prototyp für Catering und digitale Bestellungen.',
+    status: 'Prototyp',
     points: [
       'Catering-Konfigurator für Bestellungen',
       'Vollautomatisierte Buchungs- und Bestellabwicklung',
       'Automatische Rechnungserstellung',
     ],
-    url: 'https://www.instagram.com/dons.cafe.bistro/?hl=en',
-    linkLabel: "Don's Café auf Instagram",
+    url: 'https://raum5.tech/dons/',
+    linkLabel: "Don's Café: Prototyp öffnen",
   },
   {
     title: 'RAUM5 Rechnung',
