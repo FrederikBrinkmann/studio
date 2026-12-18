@@ -10,6 +10,9 @@ export default function Footer() {
             <Raum5Logo className="h-7 w-auto text-muted-foreground" />
           </Link>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
+            <a href="https://raum5.tech/rechnungen/" className="transition-colors hover:text-foreground">
+              E-Rechnung (Vorschau)
+            </a>
             <Link href="/impressum" className="transition-colors hover:text-foreground">
               Impressum
             </Link>

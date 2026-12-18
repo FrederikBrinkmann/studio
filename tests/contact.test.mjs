@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
@@ -43,14 +43,27 @@ test('escapes every HTML field and requires verified TLS', async (t) => {
   assert.ok(mail.html.includes('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;'));
   assert.ok(mail.html.includes('Example &amp; &#39;Co&#39;'));
   assert.ok(mail.html.includes('test+&lt;tag&gt;@example.invalid'));
+  assert.ok(mail.html.includes('Intro-Call gewünscht:</strong> Nein'));
   assert.ok(mail.html.includes('&lt;script&gt;bad()&lt;/script&gt;<br>Second line &amp; more'));
   assert.ok(!mail.html.includes('<script>'));
+});
+
+test('includes the requested intro call in the email', async (t) => {
+  let mail;
+  t.mock.method(nodemailer, 'createTransport', () => ({
+    sendMail: async (message) => { mail = message; },
+  }));
+  const response = await POST(request({ ...payload, introCall: true }));
+  assert.equal(response.status, 200);
+  assert.ok(mail.html.includes('Intro-Call gewünscht:</strong> Ja'));
 });
 
 test('rejects invalid fields without sending', async (t) => {
   const transport = t.mock.method(nodemailer, 'createTransport');
   const response = await POST(request({ ...payload, message: { invalid: true } }));
   assert.equal(response.status, 400);
+  const invalidCall = await POST(request({ ...payload, introCall: '<img>' }));
+  assert.equal(invalidCall.status, 400);
   assert.equal(transport.mock.callCount(), 0);
 });
 
@@ -135,4 +148,97 @@ test('rejects a self-signed SMTP certificate', { timeout: 10000 }, async (t) => 
   assert.equal(response.status, 500);
   assert.equal(failure?.code, 'ESOCKET');
   assert.match(failure?.message ?? '', /self.signed certificate/i);
+});
+
+test('delivers the contact form through a trusted local SMTP server', { timeout: 15000 }, async (t) => {
+  if (spawnSync('openssl', ['version']).error) {
+    t.skip('openssl is required to generate a temporary test certificate');
+    return;
+  }
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'contact-smtp-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const key = path.join(dir, 'key.pem');
+  const cert = path.join(dir, 'cert.pem');
+  execFileSync('openssl', [
+    'req', '-x509', '-newkey', 'rsa:2048', '-nodes',
+    '-keyout', key, '-out', cert, '-days', '1', '-subj', '/CN=localhost',
+    '-addext', 'subjectAltName=IP:127.0.0.1',
+  ], { stdio: 'ignore' });
+  const context = tls.createSecureContext({ key: readFileSync(key), cert: readFileSync(cert) });
+  let received = '';
+  const server = net.createServer((socket) => {
+    socket.write('220 localhost ESMTP\r\n');
+    socket.on('data', function plaintext(data) {
+      if (/^EHLO /i.test(data.toString())) {
+        socket.write('250-localhost\r\n250 STARTTLS\r\n');
+      } else if (/^STARTTLS/i.test(data.toString())) {
+        socket.removeListener('data', plaintext);
+        socket.write('220 Ready to start TLS\r\n', () => {
+          const connection = new tls.TLSSocket(socket, { isServer: true, secureContext: context });
+          let buffer = '';
+          let inData = false;
+          connection.on('error', () => {});
+          connection.on('data', (chunk) => {
+            buffer += chunk.toString();
+            if (inData) {
+              const end = buffer.indexOf('\r\n.\r\n');
+              if (end === -1) return;
+              received = buffer.slice(0, end);
+              buffer = buffer.slice(end + 5);
+              inData = false;
+              connection.write('250 Message accepted\r\n');
+            }
+            let end;
+            while ((end = buffer.indexOf('\r\n')) !== -1) {
+              const command = buffer.slice(0, end);
+              buffer = buffer.slice(end + 2);
+              if (/^EHLO /i.test(command)) connection.write('250-localhost\r\n250 AUTH PLAIN\r\n');
+              else if (/^AUTH PLAIN /i.test(command)) connection.write('235 Authentication successful\r\n');
+              else if (/^MAIL FROM:|^RCPT TO:/i.test(command)) connection.write('250 OK\r\n');
+              else if (/^DATA$/i.test(command)) {
+                inData = true;
+                connection.write('354 End data with <CRLF>.<CRLF>\r\n');
+                break;
+              } else if (/^QUIT$/i.test(command)) connection.end('221 Bye\r\n');
+            }
+          });
+        });
+      }
+    });
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const script = `
+    import route from './src/app/api/contact/route.ts';
+    const body = ${JSON.stringify({ ...payload, introCall: true })};
+    const response = await route.POST(new Request('http://localhost/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    }));
+    console.log(response.status);
+  `;
+  const result = await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', script], {
+      env: {
+        ...process.env,
+        NODE_EXTRA_CA_CERTS: cert,
+        SMTP_HOST: '127.0.0.1',
+        SMTP_PORT: String(server.address().port),
+        SMTP_USER: 'test@example.invalid',
+        SMTP_PASS: 'test-only',
+        RECIPIENT_EMAIL_1: 'recipient@example.invalid',
+        RECIPIENT_EMAIL_2: '',
+      },
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (data) => { stdout += data; });
+    child.stderr.on('data', (data) => { stderr += data; });
+    child.on('error', reject);
+    child.on('close', (code) => resolve({ code, stdout, stderr }));
+  });
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stdout.trim(), '200', result.stderr);
+  assert.match(received, /recipient@example\.invalid/);
+  assert.match(received, /Intro-Call/);
+  assert.match(received.replace(/=\r\n/g, ''), /&lt;script&gt;bad\(\)&lt;\/script&gt;/);
 });
