@@ -1,14 +1,47 @@
-# Docker ignore file
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.ts
+!postcss.config.mjs
+!tailwind.config.ts
+!src/
+!src/**
+!public/
+!public/**
+!tests/
+!tests/contact.test.mjs
 
-# Dependencies
-node_modules
-
-# Next.js build output
-.next
-
-# Optional: VSCode, local env files
-.vscode
-.env*.local
-
-# Git
-.git
+**/.env*
+**/.ssh
+**/.ssh/**
+**/.aws
+**/.aws/**
+**/.kube
+**/.kube/**
+**/.npmrc
+**/secrets
+**/secrets/**
+**/*secret*
+**/*credential*
+**/node_modules
+**/node_modules/**
+**/.next
+**/.next/**
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.crt
+**/*.cer
+**/*.der
+**/*.jks
+**/*.keystore
+**/id_rsa*
+**/id_ed25519*
+**/id_ecdsa*
+**/*.tar
+**/*.tar.gz
+**/*.tgz
+**/*.zip
+**/*.7z

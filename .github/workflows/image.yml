@@ -1,0 +1,90 @@
+name: Build and publish image
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: image-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check build context and build the image
+        run: bash tests/check-image-context.sh "studio-test:${GITHUB_SHA}"
+
+      - name: Verify the running image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name studio-check --network none "studio-test:${GITHUB_SHA}"
+          trap 'docker logs studio-check; docker rm -f studio-check' EXIT
+          docker cp tests/portfolio.test.mjs studio-check:/tmp/portfolio.test.mjs
+          for ((attempt=0; attempt<30; attempt++)); do
+            if [ "$(docker inspect -f '{{.State.Running}}' studio-check)" != "true" ]; then
+              echo "Application exited before becoming healthy" >&2
+              exit 1
+            fi
+            if docker exec studio-check node -e "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"; then
+              if docker exec studio-check sh -c 'find /app -type f \( -name ".env*" -o -name "*.key" -o -name "*.pem" -o -name "*.crt" -o -name "*.p12" -o -name "*.pfx" -o -name "id_rsa*" -o -name "id_ed25519*" \) -print -quit | grep -q .'; then
+                echo "Unexpected sensitive file type in application image" >&2
+                exit 1
+              fi
+              docker exec studio-check node --test /tmp/portfolio.test.mjs
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Application did not become healthy" >&2
+          exit 1
+
+      - name: Publish tested SHA-tagged image to GHCR
+        id: publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "studio-test:${GITHUB_SHA}" "${image}:sha-${GITHUB_SHA}"
+          docker push "${image}:sha-${GITHUB_SHA}" | tee /tmp/studio-push.log
+          digest="$(awk -v tag="sha-${GITHUB_SHA}:" '$1 == tag && $2 == "digest:" {print $3}' /tmp/studio-push.log)"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "name=${image}" >> "$GITHUB_OUTPUT"
+          echo "digest=${digest}" >> "$GITHUB_OUTPUT"
+          echo "Published image: ${image}@${digest}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Attest image provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@43d14bc2b83dec42d39ecae14e916627a18bb661 # v3
+        with:
+          subject-name: ${{ steps.publish.outputs.name }}
+          subject-digest: ${{ steps.publish.outputs.digest }}
+          push-to-registry: true
+
+      - name: Promote attested image to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker tag "studio-test:${GITHUB_SHA}" "${image}:main"
+          docker push "${image}:main"

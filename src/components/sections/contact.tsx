@@ -1,6 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -22,21 +23,39 @@ import { Checkbox } from '../ui/checkbox';
 const formSchema = z.object({
   name: z.string().min(2, {
     message: 'Name muss mindestens 2 Zeichen lang sein.',
-  }),
+  }).max(120),
   company: z.string().min(2, {
     message: 'Unternehmen muss mindestens 2 Zeichen lang sein.',
-  }),
+  }).max(160),
   email: z.string().email({
     message: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-  }),
+  }).max(254),
   message: z.string().min(10, {
     message: 'Ihre Nachricht muss mindestens 10 Zeichen lang sein.',
+  }).max(5000, {
+    message: 'Ihre Nachricht darf höchstens 5000 Zeichen lang sein.',
   }),
   introCall: z.boolean().default(false).optional(),
+  website: z.string().max(0).optional(),
 });
 
 export default function Contact() {
   const { toast } = useToast();
+  const [contactAvailable, setContactAvailable] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/contact', { cache: 'no-store', signal: controller.signal })
+      .then((response) =>
+        response.ok
+          ? (response.json() as Promise<{ available?: boolean }>)
+          : null,
+      )
+      .then((status) => setContactAvailable(status?.available === true))
+      .catch(() => setContactAvailable(false));
+
+    return () => controller.abort();
+  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,6 +65,7 @@ export default function Contact() {
       email: '',
       message: '',
       introCall: false,
+      website: '',
     },
   });
 
@@ -86,11 +106,30 @@ export default function Contact() {
         <p className="mb-12 text-center text-lg text-muted-foreground">
           Lassen Sie uns über Ihr nächstes Datenprojekt sprechen.
         </p>
+        {!contactAvailable && (
+          <p role="status" className="mx-auto max-w-xl text-center text-muted-foreground">
+            Das Kontaktformular ist derzeit nicht verfügbar. Nachrichten werden
+            nicht angenommen.
+          </p>
+        )}
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
             className="mx-auto max-w-xl space-y-8"
+            hidden={!contactAvailable}
           >
+            <div
+              aria-hidden="true"
+              className="absolute -left-[10000px] h-px w-px overflow-hidden"
+            >
+              <label htmlFor="contact-website">Website</label>
+              <Input
+                id="contact-website"
+                autoComplete="off"
+                tabIndex={-1}
+                {...form.register('website')}
+              />
+            </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <FormField
                 control={form.control}
@@ -171,8 +210,13 @@ export default function Contact() {
                 </FormItem>
               )}
             />
-            <Button type="submit" size="lg" className="w-full">
-              Nachricht senden
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              disabled={form.formState.isSubmitting}
+            >
+              {form.formState.isSubmitting ? 'Wird übermittelt …' : 'Nachricht senden'}
             </Button>
           </form>
         </Form>

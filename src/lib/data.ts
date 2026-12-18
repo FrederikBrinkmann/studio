@@ -1,9 +1,9 @@
 export const navLinks = [
-  { href: '#services', label: 'Services' },
-  { href: '#cases', label: 'Use Cases' },
-  { href: '#about', label: 'Über RAUM5' },
-  { href: '#approach', label: 'Vorgehen' },
-  { href: '#contact', label: 'Kontakt' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#cases', label: 'Use Cases' },
+  { href: '/#about', label: 'Über RAUM5' },
+  { href: '/#approach', label: 'Vorgehen' },
+  { href: '/#contact', label: 'Kontakt' },
 ];
 
 export const services = [
@@ -72,6 +72,32 @@ export const teamMembers = [
 ];
 
 export const caseStudies = [
+  {
+    title: "Don's Café & Bistro in Kiel",
+    description:
+      'Ein Prototyp für Catering und digitale Bestellungen.',
+    status: 'Prototyp',
+    points: [
+      'Catering-Konfigurator für Bestellungen',
+      'Vollautomatisierte Buchungs- und Bestellabwicklung',
+      'Automatische Rechnungserstellung',
+    ],
+    url: 'https://raum5.tech/dons/',
+    linkLabel: "Don's Café: Prototyp öffnen",
+  },
+  {
+    title: 'RAUM5 Rechnung',
+    description:
+      'Ein Projekt zur Erstellung und technischen Prüfung von E-Rechnungen. Die Vorschau ist zugriffsbeschränkt.',
+    status: 'Vorschau · nur Testdaten',
+    points: [
+      'E-Rechnungen im XRechnung-Format erstellen',
+      'Angaben aus eigenen PDF-Rechnungen übertragen',
+      'Rechnungsangaben prüfen und technisch validieren',
+    ],
+    url: 'https://raum5.tech/rechnungen/',
+    linkLabel: 'RAUM5 Rechnung: zugriffsbeschränkte Vorschau',
+  },
   {
     title: 'Prozessoptimierung im Gesundheitssektor',
     description:
