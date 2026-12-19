@@ -4,7 +4,6 @@ import Cases from '@/components/sections/cases';
 import Contact from '@/components/sections/contact';
 import Hero from '@/components/sections/hero';
 import Services from '@/components/sections/services';
-import Footer from '@/components/layout/footer';
 
 export default function Home() {
   const sections = [
@@ -27,7 +26,6 @@ export default function Home() {
           {section.component}
         </div>
       ))}
-      <Footer />
     </main>
   );
 }

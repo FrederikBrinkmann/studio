@@ -26,6 +26,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check source policy (no third-party embeds, legal footer)
+        run: node --test tests/source-policy.test.mjs
+
       - name: Check build context and build the image
         run: bash tests/check-image-context.sh "studio-test:${GITHUB_SHA}"
 

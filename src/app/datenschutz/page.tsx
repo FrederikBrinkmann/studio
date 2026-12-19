@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
@@ -6,15 +7,17 @@ export const metadata: Metadata = {
 
 export default function Datenschutz() {
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-4">Datenschutzerklärung</h1>
-      <div className="prose prose-invert">
+    <main className="container mx-auto px-4 py-8">
+      <h1 className="mb-4 text-3xl font-bold">Datenschutzerklärung</h1>
+      <div className="legal-text">
         <p>
-          Hier informieren wir Sie darüber, wie personenbezogene Daten bei der
-          Nutzung dieser Website verarbeitet werden.
+          Mit dieser Datenschutzerklärung informieren wir Sie gemäß Art. 13
+          DSGVO darüber, welche personenbezogenen Daten wir beim Besuch der
+          Website raum5.tech verarbeiten, zu welchen Zwecken und auf welcher
+          Rechtsgrundlage dies geschieht und welche Rechte Sie haben.
         </p>
 
-        <h2>Verantwortliche</h2>
+        <h2>1. Verantwortliche</h2>
         <p>
           Martin Brucker &amp; Frederik Brinkmann
           <br />
@@ -22,96 +25,221 @@ export default function Datenschutz() {
           <br />
           24105 Kiel
           <br />
+          Telefon: <a href="tel:+4943167937060">+49 431 67937060</a>
+          <br />
           E-Mail:{" "}
           <a href="mailto:martinmartin@raum5.tech">martinmartin@raum5.tech</a>
           <br />
           E-Mail:{" "}
           <a href="mailto:fredfred@raum5.tech">fredfred@raum5.tech</a>
         </p>
-
-        <h2>Bereitstellung der Website</h2>
         <p>
-          Wir betreiben die Website auf eigener Infrastruktur in unserem Büro.
-          Beim Aufruf werden technisch notwendige Verbindungsdaten, insbesondere
-          Ihre IP-Adresse, übertragen, damit die angeforderten Inhalte an Ihr
-          Gerät ausgeliefert werden können. Die Anwendung selbst führt keine
-          Zugriffsliste mit IP-Adressen. Ob und wie lange Daten auf anderen
-          Infrastrukturkomponenten gespeichert werden, ist noch zu prüfen.
-          Die Verarbeitung zur Bereitstellung und zum sicheren Betrieb erfolgt
-          auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes
-          Interesse ist der sichere Betrieb der Website.
+          Weitere Angaben finden Sie im{" "}
+          <Link href="/impressum">Impressum</Link>.
         </p>
 
-        <h2>Kontaktaufnahme</h2>
+        <h2>2. Hosting und Empfänger</h2>
         <p>
-          Wenn Sie das Kontaktformular nutzen, verarbeiten wir Ihren Namen, Ihr
-          Unternehmen, Ihre E-Mail-Adresse, Ihre Nachricht und gegebenenfalls
-          Ihren Wunsch nach einem Intro-Call zur Bearbeitung Ihrer Anfrage. Das
-          Formular übermittelt die Angaben an unseren Webserver. Die
-          Kontaktzustellung ist derzeit nicht verfügbar; eine Zustellung über
-          Matrix ist noch nicht aktiviert. Eine künftige Matrix-Zustellung ist
-          nur über einen lokalen Relay vorgesehen, der Nachrichten vor dem
-          Versand Ende-zu-Ende verschlüsselt und ohne bestätigte Verschlüsselung
-          nicht zustellt. Anbieter, Serverstandort, mögliche
-          Drittlandübermittlungen und Speicherdauer einer späteren
-          Matrix-Zustellung werden vor ihrer Aktivierung geprüft. Auch bei einer
-          direkten E-Mail verarbeiten wir die von Ihnen übermittelten Daten zur
-          Bearbeitung Ihrer Anfrage.
-        </p>
-        <p>
-          Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO,
-          soweit Ihre Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen
-          gerichtet ist, ansonsten auf Grundlage unseres berechtigten Interesses
-          an der Bearbeitung von Anfragen nach Art. 6 Abs. 1 lit. f DSGVO. Die
-          konkrete Speicherdauer für Anfragen und gegebenenfalls geltende
-          Aufbewahrungspflichten sind noch zu prüfen.
+          Wir betreiben diese Website auf eigener Infrastruktur in unserem Büro
+          in Kiel. Für den Betrieb der Website setzen wir keine
+          Auftragsverarbeiter ein. Die bei der Nutzung der Website anfallenden
+          Daten geben wir nicht an Dritte weiter, es sei denn, wir sind
+          gesetzlich dazu verpflichtet. Eine Übermittlung in Drittländer
+          außerhalb der EU bzw. des EWR findet nicht statt.
         </p>
 
-        <h2>Google Fonts</h2>
+        <h2>3. Aufruf der Website und Server-Logdateien</h2>
         <p>
-          Diese Website lädt Schriftarten von Google Fonts. Dabei verbindet sich
-          Ihr Browser mit Servern von Google und übermittelt insbesondere Ihre
-          IP-Adresse und technische Anfragedaten. Anbieter ist Google Ireland
-          Limited; eine Verarbeitung durch Google in Drittländern, insbesondere
-          den USA, ist möglich. Die Einbindung dient einer einheitlichen
-          Darstellung der Website und erfolgt auf Grundlage unseres berechtigten
-          Interesses nach Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen
-          finden Sie in der{" "}
-          <a href="https://policies.google.com/privacy?hl=de">
-            Datenschutzerklärung von Google
-          </a>.
+          Beim Aufruf der Website überträgt Ihr Browser technisch notwendige
+          Verbindungsdaten, insbesondere Ihre IP-Adresse, damit die
+          angeforderten Inhalte an Ihr Gerät ausgeliefert werden können.
+          Unsere Website ist über einen vorgeschalteten Webserver (nginx als
+          Reverse Proxy) erreichbar. Dieser protokolliert jeden Abruf in einer
+          Zugriffsprotokolldatei mit folgenden Angaben:
+        </p>
+        <ul>
+          <li>
+            gekürzte IP-Adresse (bei IPv4 wird das letzte Oktett, bei IPv6
+            werden die letzten 80 Bit auf null gesetzt),
+          </li>
+          <li>Datum und Uhrzeit des Abrufs,</li>
+          <li>
+            abgerufene Adresse (URL) sowie HTTP-Statuscode und übertragene
+            Datenmenge,
+          </li>
+          <li>Referrer (die zuvor besuchte Seite, sofern übermittelt),</li>
+          <li>User-Agent (Browser und Betriebssystem).</li>
+        </ul>
+        <p>
+          Darüber hinaus schreibt der Webserver bei technischen Fehlern oder
+          bei der Abwehr übermäßig vieler Anfragen Einträge in ein
+          Fehlerprotokoll, die Ihre IP-Adresse enthalten können.
+        </p>
+        <p>
+          Zweck dieser Verarbeitung ist die Auslieferung der Website, die
+          Gewährleistung ihres stabilen und sicheren Betriebs sowie die
+          Erkennung und Abwehr von Missbrauch und Angriffen. Rechtsgrundlage
+          ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in
+          diesen Zwecken. Zugriffs- und Fehlerprotokolle werden spätestens nach
+          14 Tagen gelöscht.
         </p>
 
-        <h2>OpenStreetMap</h2>
+        <h2>4. Kontaktformular</h2>
         <p>
-          Auf der Impressumsseite ist eine Karte von OpenStreetMap eingebunden.
-          Beim Aufruf dieser Seite verbindet sich Ihr Browser mit
-          openstreetmap.org und übermittelt insbesondere Ihre IP-Adresse und
-          technische Anfragedaten. Die Einbindung dient der Darstellung unseres
-          Standorts und erfolgt auf Grundlage unseres berechtigten Interesses
-          nach Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen bietet die{" "}
-          <a href="https://osmfoundation.org/wiki/Privacy_Policy">
-            Datenschutzerklärung der OpenStreetMap Foundation
-          </a>.
+          Das Kontaktformular auf unserer Startseite ist derzeit deaktiviert;
+          über das Formular werden keine Nachrichten angenommen.
+        </p>
+        <p>
+          Nach einer Aktivierung würden die von Ihnen eingegebenen Angaben
+          (Name, Unternehmen, E-Mail-Adresse, Nachricht und gegebenenfalls Ihr
+          Wunsch nach einem Intro-Call) an unseren Webserver übermittelt und
+          über einen lokalen Relay-Dienst in einen privaten Matrix-Raum
+          zugestellt. Der Relay-Dienst würde die Nachrichten vor dem Versand
+          Ende-zu-Ende verschlüsseln; ohne bestätigte Verschlüsselung würde
+          keine Nachricht zugestellt. Bevor wir diese Zustellung aktivieren, ergänzen wir diese
+          Datenschutzerklärung um Angaben zum Betreiber und Standort des
+          Matrix-Servers, zu etwaigen Empfängern und zur Speicherdauer.
+        </p>
+        <p>
+          Die Verarbeitung erfolgt zur Bearbeitung Ihrer Anfrage auf Grundlage
+          von Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf den Abschluss
+          eines Vertrags oder auf vorvertragliche Maßnahmen gerichtet ist,
+          ansonsten auf Grundlage unseres berechtigten Interesses an der
+          Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+        <h3>Schutz vor Missbrauch</h3>
+        <p>
+          Um das Formular vor massenhaften Einsendungen zu schützen, begrenzen
+          wir die Anzahl der Übermittlungen je Absender. Dazu bildet die
+          Anwendung aus Ihrer IP-Adresse einen pseudonymen Hashwert (HMAC mit
+          einem zufälligen Schlüssel, der nur im Arbeitsspeicher des laufenden
+          Prozesses existiert). Dieser Wert wird ausschließlich im
+          Arbeitsspeicher gehalten, nicht dauerhaft gespeichert und nach
+          höchstens 15 Minuten, spätestens bei einem Neustart der Anwendung,
+          gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser
+          berechtigtes Interesse ist die Verhinderung von Missbrauch.
         </p>
 
-        <h2>Externe Links</h2>
+        <h2>5. Kontakt per E-Mail oder Telefon</h2>
         <p>
-          Beim Öffnen eines Links zu einer anderen Website gelten die
-          Datenschutzhinweise des jeweiligen Anbieters.
+          Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir
+          die von Ihnen mitgeteilten Daten (insbesondere Name,
+          Kontaktdaten und Inhalt Ihrer Anfrage), um Ihre Anfrage zu
+          bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit
+          Ihre Anfrage auf den Abschluss eines Vertrags oder auf
+          vorvertragliche Maßnahmen gerichtet ist, ansonsten Art. 6 Abs. 1
+          lit. f DSGVO (berechtigtes Interesse an der Beantwortung von
+          Anfragen).
+        </p>
+        <p>
+          Wir löschen Ihre Anfrage, sobald sie abschließend bearbeitet ist,
+          sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+          Unterliegt die Korrespondenz handels- oder steuerrechtlichen
+          Aufbewahrungspflichten (§ 147 AO, § 257 HGB), bewahren wir sie für
+          die dort vorgeschriebene Dauer von sechs bzw. zehn Jahren auf und
+          löschen sie anschließend.
         </p>
 
-        <h2>Ihre Rechte</h2>
+        <h2>6. Cookies, lokale Speicherung und Drittinhalte</h2>
         <p>
-          Sie haben unter den gesetzlichen Voraussetzungen das Recht auf
-          Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und
-          Datenübertragbarkeit sowie das Recht, einer Verarbeitung zu
-          widersprechen. Eine erteilte Einwilligung können Sie jederzeit für die
-          Zukunft widerrufen. Zudem haben Sie das Recht, sich bei einer
-          Datenschutzaufsichtsbehörde zu beschweren. Für Anfragen zu Ihren
-          Rechten wenden Sie sich bitte an die oben genannten Kontaktdaten.
+          Diese Website setzt keine Cookies und legt keine Daten im lokalen
+          Speicher Ihres Browsers ab (z. B. Local Storage oder Session
+          Storage). Wir verwenden keine Analyse- oder Tracking-Werkzeuge und
+          keine Werbedienste. Eine Einwilligung nach § 25 TDDDG ist daher
+          nicht erforderlich, und wir verwenden kein Cookie-Banner. Für RAUM5
+          Rechnung gelten die gesonderten Hinweise in Abschnitt 8.
+        </p>
+        <p>
+          Wir binden keine Inhalte von Drittanbietern ein. Insbesondere werden
+          Schriftarten von unserem eigenen Server ausgeliefert; beim Aufruf der
+          Website werden keine Verbindungen zu Google Fonts, Kartendiensten
+          oder anderen Drittanbietern aufgebaut. Auf der Impressumsseite
+          verweisen wir lediglich mit einem einfachen Link auf OpenStreetMap;
+          erst wenn Sie diesem Link folgen, wird die Website von OpenStreetMap
+          aufgerufen.
+        </p>
+
+        <h2>7. Externe Links</h2>
+        <p>
+          Diese Website enthält Links zu anderen Websites. Beim Öffnen eines
+          solchen Links verlassen Sie unsere Website; für die Verarbeitung
+          Ihrer Daten gelten dann die Datenschutzhinweise des jeweiligen
+          Anbieters.
+        </p>
+
+        <h2>8. RAUM5 Rechnung</h2>
+        <p>
+          Für unseren Dienst RAUM5 Rechnung unter raum5.tech/rechnungen gelten
+          ergänzend die{" "}
+          <a href="/rechnungen/datenschutz">
+            Datenschutzhinweise zu RAUM5 Rechnung
+          </a>
+          .
+        </p>
+
+        <h2>9. Pflicht zur Bereitstellung, automatisierte Entscheidungen</h2>
+        <p>
+          Die Bereitstellung personenbezogener Daten ist weder gesetzlich noch
+          vertraglich vorgeschrieben. Ohne die Übertragung Ihrer IP-Adresse
+          kann die Website jedoch technisch nicht ausgeliefert werden. Wenn Sie
+          uns kontaktieren, benötigen wir Ihre Kontaktdaten, um Ihre Anfrage
+          beantworten zu können. Eine automatisierte Entscheidungsfindung
+          einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht
+          statt.
+        </p>
+
+        <h2>10. Ihre Rechte</h2>
+        <p>
+          Sie haben gegenüber uns unter den jeweiligen gesetzlichen
+          Voraussetzungen folgende Rechte hinsichtlich der Sie betreffenden
+          personenbezogenen Daten:
+        </p>
+        <ul>
+          <li>Recht auf Auskunft (Art. 15 DSGVO),</li>
+          <li>Recht auf Berichtigung (Art. 16 DSGVO),</li>
+          <li>Recht auf Löschung (Art. 17 DSGVO),</li>
+          <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
+          <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO),</li>
+          <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO).</li>
+        </ul>
+        <p>
+          Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an die oben
+          genannten Kontaktdaten.
+        </p>
+
+        <div className="mb-4 rounded-md border border-primary/50 p-4">
+          <h3 className="!mt-0">Widerspruchsrecht nach Art. 21 DSGVO</h3>
+          <p className="!mb-0 font-medium">
+            Soweit wir Ihre personenbezogenen Daten auf Grundlage von Art. 6
+            Abs. 1 lit. f DSGVO (berechtigte Interessen) verarbeiten, haben Sie
+            das Recht, aus Gründen, die sich aus Ihrer besonderen Situation
+            ergeben, jederzeit gegen diese Verarbeitung Widerspruch einzulegen.
+            Wir verarbeiten Ihre Daten dann nicht mehr, es sei denn, wir können
+            zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die
+            Ihre Interessen, Rechte und Freiheiten überwiegen, oder die
+            Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung
+            von Rechtsansprüchen.
+          </p>
+        </div>
+
+        <h3>Beschwerderecht bei einer Aufsichtsbehörde</h3>
+        <p>
+          Sie haben das Recht, sich bei einer Datenschutzaufsichtsbehörde über
+          die Verarbeitung Ihrer personenbezogenen Daten zu beschweren
+          (Art. 77 DSGVO). Die für uns zuständige Aufsichtsbehörde ist:
+        </p>
+        <p>
+          Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein (ULD)
+          <br />
+          Holstenstraße 98
+          <br />
+          24103 Kiel
+        </p>
+
+        <p className="mt-10 text-sm text-muted-foreground">
+          Stand: Dezember 2026
         </p>
       </div>
-    </div>
+    </main>
   );
 }

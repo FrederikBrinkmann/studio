@@ -1,7 +1,18 @@
 import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
+import Footer from '@/components/layout/footer';
+
+// next/font downloads the font at build time and serves it from this site.
+// Visitors' browsers make no requests to Google.
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin', 'latin-ext'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-plus-jakarta-sans',
+});
 
 export const metadata: Metadata = {
   title: 'RAUM5',
@@ -15,22 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="de" className={`dark ${plusJakartaSans.variable}`}>
       <body className="bg-background font-body text-foreground antialiased">
         <Header />
         {children}
+        <Footer />
         <Toaster />
       </body>
     </html>

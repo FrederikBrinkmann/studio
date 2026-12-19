@@ -18,6 +18,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 import { Checkbox } from '../ui/checkbox';
 
 const formSchema = z.object({
@@ -218,6 +219,17 @@ export default function Contact() {
             >
               {form.formState.isSubmitting ? 'Wird übermittelt …' : 'Nachricht senden'}
             </Button>
+            <p className="text-center text-sm text-muted-foreground">
+              Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage.
+              Details finden Sie in unserer{' '}
+              <Link
+                href="/datenschutz"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                Datenschutzerklärung
+              </Link>
+              .
+            </p>
           </form>
         </Form>
       </div>
