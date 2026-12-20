@@ -108,8 +108,8 @@ export const caseStudies = [
       'Austauschbare Sprachmodelle über einheitliche Adapter',
       'Reproduzierbare Evaluation der Extraktionsqualität',
     ],
-    url: 'https://github.com/FrederikBrinkmann/LLM-Adapter-Pipeline',
-    linkLabel: 'LLM-Adapter-Pipeline auf GitHub',
+    url: 'https://raum5.tech/inbound/',
+    linkLabel: 'Inbound Lab ansehen',
   },
   {
     title: 'Prozessoptimierung im Gesundheitssektor',
