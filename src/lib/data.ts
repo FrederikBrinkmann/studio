@@ -88,7 +88,7 @@ export const caseStudies = [
   {
     title: 'RAUM5 Rechnung',
     description:
-      'Ein Projekt zur Erstellung und technischen Prüfung von E-Rechnungen. Die Vorschau ist zugriffsbeschränkt.',
+      'Ein Projekt zur Erstellung und technischen Prüfung von E-Rechnungen. Die öffentliche Vorschau ist nur für Testdaten gedacht.',
     status: 'Vorschau · nur Testdaten',
     points: [
       'E-Rechnungen im XRechnung-Format erstellen',
@@ -96,7 +96,20 @@ export const caseStudies = [
       'Rechnungsangaben prüfen und technisch validieren',
     ],
     url: 'https://raum5.tech/rechnungen/',
-    linkLabel: 'RAUM5 Rechnung: zugriffsbeschränkte Vorschau',
+    linkLabel: 'RAUM5 Rechnung: Vorschau öffnen',
+  },
+  {
+    title: 'LLM-Adapter-Pipeline',
+    description:
+      'Eine modellagnostische Pipeline, die unstrukturierte E-Mails per LLM in strukturiertes JSON überführt und an eine Ticket-API übergibt.',
+    status: 'Open Source',
+    points: [
+      'Strukturierte, validierte Ausgaben mit Feld-Mapping',
+      'Austauschbare Sprachmodelle über einheitliche Adapter',
+      'Reproduzierbare Evaluation der Extraktionsqualität',
+    ],
+    url: 'https://github.com/FrederikBrinkmann/LLM-Adapter-Pipeline',
+    linkLabel: 'LLM-Adapter-Pipeline auf GitHub',
   },
   {
     title: 'Prozessoptimierung im Gesundheitssektor',

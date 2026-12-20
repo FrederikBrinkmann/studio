@@ -12,8 +12,11 @@ test('homepage presents the portfolio and keeps its contact actions', async () =
   assert.match(html, /Vorschau · nur Testdaten/);
   assert.match(html, /href="https:\/\/raum5\.tech\/dons\/"[^>]*>Don&#x27;s Café: Prototyp öffnen/);
   assert.match(html, /href="https:\/\/raum5\.tech\/rechnungen\/"/);
-  assert.match(html, /Die Vorschau ist zugriffsbeschränkt\./);
-  assert.match(html, /RAUM5 Rechnung: zugriffsbeschränkte Vorschau/);
+  assert.match(html, /Die öffentliche Vorschau ist nur für Testdaten gedacht\./);
+  assert.match(html, /RAUM5 Rechnung: Vorschau öffnen/);
+  assert.doesNotMatch(html, /zugriffsbeschränkt/);
+  assert.match(html, /LLM-Adapter-Pipeline/);
+  assert.match(html, /href="https:\/\/github\.com\/FrederikBrinkmann\/LLM-Adapter-Pipeline"[^>]*>LLM-Adapter-Pipeline auf GitHub/);
   assert.match(html, /Prozessoptimierung im Gesundheitssektor/);
   assert.match(html, /href="#cases"[^>]*>Portfolio ansehen/);
   assert.match(html, /href="#contact"[^>]*>Projekt anfragen/);

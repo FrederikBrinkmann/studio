@@ -8,6 +8,11 @@ import {
 import { caseStudies } from '@/lib/data';
 import { ArrowUpRight } from 'lucide-react';
 
+// Linked projects share the top row(s): two side by side, or three per row
+// once there are three or more, so the grid never leaves a gap.
+const linkedSpan =
+  caseStudies.filter((study) => study.url).length >= 3 ? 'lg:col-span-2' : 'lg:col-span-3';
+
 export default function Cases() {
   return (
     <section id="cases" className="section-padding bg-card">
@@ -23,7 +28,7 @@ export default function Cases() {
           {caseStudies.map((study) => (
             <Card
               key={study.title}
-              className={`flex flex-col bg-background/50 transition-transform duration-300 hover:-translate-y-2 ${study.url ? 'lg:col-span-3' : 'lg:col-span-2'}`}
+              className={`flex flex-col bg-background/50 transition-transform duration-300 hover:-translate-y-2 ${study.url ? linkedSpan : 'lg:col-span-2'}`}
             >
               <CardHeader>
                 {study.status && (
