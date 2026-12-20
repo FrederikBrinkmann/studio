@@ -70,7 +70,8 @@ test('datenschutz is complete and has no open placeholders', async () => {
   assert.match(html, /Widerspruchsrecht nach Art\. 21 DSGVO/);
   assert.match(html, /Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein/);
   assert.match(html, /href="\/rechnungen\/datenschutz"/);
-  assert.match(html, /Stand: Dezember 2026/);
+  assert.match(html, /Webanalyse mit Umami/);
+  assert.match(html, /Stand: 20\. Dezember 2026/);
 });
 
 test('contact form links the privacy notice', async () => {

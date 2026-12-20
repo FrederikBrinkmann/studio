@@ -140,14 +140,75 @@ export default function Datenschutz() {
           löschen sie anschließend.
         </p>
 
-        <h2>6. Cookies, lokale Speicherung und Drittinhalte</h2>
+        <h2>6. Webanalyse mit Umami</h2>
+        <p>
+          Um zu verstehen, welche Inhalte unserer Website genutzt werden und
+          woher Besucher kommen, setzen wir die Open-Source-Software Umami zur
+          Reichweitenmessung ein. Umami betreiben wir selbst auf unserem eigenen
+          Server in Kiel; ein Drittanbieter ist nicht beteiligt, und eine
+          Übermittlung in Drittländer findet nicht statt. Die Instanz ist so
+          eingestellt, dass sie keine Verbindungen zu externen Diensten aufbaut
+          und keine Nutzungsdaten an den Hersteller der Software übermittelt.
+        </p>
+        <p>
+          Das Analyse-Skript wird von derselben Domain wie die Website geladen
+          (/u/script.js) und übermittelt Seitenaufrufe an dieselbe Domain
+          (/u/api/send), von wo sie an unsere Umami-Instanz weitergeleitet
+          werden. Je Seitenaufruf werden dabei folgende Angaben verarbeitet:
+        </p>
+        <ul>
+          <li>
+            aufgerufener Seitenpfad (ohne URL-Parameter und ohne Sprungmarke)
+            und Seitentitel,
+          </li>
+          <li>Referrer (die Website, von der Sie zu uns gelangt sind),</li>
+          <li>Browser, Betriebssystem, Gerätetyp und Bildschirmgröße,</li>
+          <li>Spracheinstellung des Browsers,</li>
+          <li>
+            aus der IP-Adresse abgeleitete Angaben zu Land, Region und Stadt.
+          </li>
+        </ul>
+        <p>
+          Ihre IP-Adresse wird von Umami nicht gespeichert. Um Seitenaufrufe
+          innerhalb eines Tages einem Besuch zuordnen zu können, bildet Umami
+          eine pseudonyme Sitzungskennung als Hashwert aus Website-Kennung,
+          IP-Adresse, User-Agent und einem geheimen Salt, der täglich wechselt.
+          Nach dem Wechsel können Ihre Besuche nicht mehr tagesübergreifend
+          miteinander verknüpft werden. Umami setzt keine Cookies und speichert
+          keine Daten in Ihrem Browser; das Skript prüft lediglich, ob im Local
+          Storage Ihres Browsers ein Opt-out-Eintrag („umami.disabled“)
+          vorhanden ist. Ist in Ihrem Browser die Einstellung „Do Not Track“
+          aktiviert, werden keine Daten übermittelt.
+        </p>
+        <p>
+          Wir werten die Daten ausschließlich zusammengefasst zu statistischen
+          Zwecken aus, etwa welche Seiten genutzt werden und über welche
+          Websites Besucher zu uns gelangen. Wir nutzen sie nicht, um Personen
+          zu identifizieren, bilden keine Profile, verwenden sie nicht für
+          Werbe- oder Marketingzwecke und geben sie nicht weiter. Zugriff auf
+          die Statistiken haben nur Mitarbeitende von RAUM5 nach Anmeldung mit
+          Mehr-Faktor-Authentifizierung. Die Rohdaten der einzelnen
+          Seitenaufrufe werden nach 13 Monaten automatisch gelöscht.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes
+          Interesse liegt in der Reichweitenmessung sowie der bedarfsgerechten
+          Gestaltung und Verbesserung unseres Angebots. Sie können dieser
+          Verarbeitung jederzeit widersprechen (Art. 21 DSGVO), etwa indem Sie
+          in Ihrem Browser „Do Not Track“ aktivieren oder uns über die in
+          Abschnitt 1 genannten Kontaktdaten benachrichtigen.
+        </p>
+
+        <h2>7. Cookies, lokale Speicherung und Drittinhalte</h2>
         <p>
           Diese Website setzt keine Cookies und legt keine Daten im lokalen
           Speicher Ihres Browsers ab (z. B. Local Storage oder Session
-          Storage). Wir verwenden keine Analyse- oder Tracking-Werkzeuge und
-          keine Werbedienste. Eine Einwilligung nach § 25 TDDDG ist daher
-          nicht erforderlich, und wir verwenden kein Cookie-Banner. Für RAUM5
-          Rechnung gelten die gesonderten Hinweise in Abschnitt 8.
+          Storage); wir verwenden keine Cookies oder vergleichbaren
+          Technologien, die Informationen auf Ihrem Endgerät speichern. Zur
+          selbst betriebenen Reichweitenmessung mit Umami siehe Abschnitt 6;
+          darüber hinaus verwenden wir keine Analyse- oder Tracking-Werkzeuge
+          und keine Werbedienste. Ein Cookie-Banner verwenden wir nicht. Für
+          RAUM5 Rechnung gelten die gesonderten Hinweise in Abschnitt 9.
         </p>
         <p>
           Wir binden keine Inhalte von Drittanbietern ein. Insbesondere werden
@@ -159,7 +220,7 @@ export default function Datenschutz() {
           aufgerufen.
         </p>
 
-        <h2>7. Externe Links</h2>
+        <h2>8. Externe Links</h2>
         <p>
           Diese Website enthält Links zu anderen Websites. Beim Öffnen eines
           solchen Links verlassen Sie unsere Website; für die Verarbeitung
@@ -167,7 +228,7 @@ export default function Datenschutz() {
           Anbieters.
         </p>
 
-        <h2>8. RAUM5 Rechnung</h2>
+        <h2>9. RAUM5 Rechnung</h2>
         <p>
           Für unseren Dienst RAUM5 Rechnung unter raum5.tech/rechnungen gelten
           ergänzend die{" "}
@@ -177,7 +238,7 @@ export default function Datenschutz() {
           .
         </p>
 
-        <h2>9. Pflicht zur Bereitstellung, automatisierte Entscheidungen</h2>
+        <h2>10. Pflicht zur Bereitstellung, automatisierte Entscheidungen</h2>
         <p>
           Die Bereitstellung personenbezogener Daten ist weder gesetzlich noch
           vertraglich vorgeschrieben. Ohne die Übertragung Ihrer IP-Adresse
@@ -188,7 +249,7 @@ export default function Datenschutz() {
           statt.
         </p>
 
-        <h2>10. Ihre Rechte</h2>
+        <h2>11. Ihre Rechte</h2>
         <p>
           Sie haben gegenüber uns unter den jeweiligen gesetzlichen
           Voraussetzungen folgende Rechte hinsichtlich der Sie betreffenden
@@ -237,7 +298,7 @@ export default function Datenschutz() {
         </p>
 
         <p className="mt-10 text-sm text-muted-foreground">
-          Stand: Dezember 2026
+          Stand: 20. Dezember 2026
         </p>
       </div>
     </main>
