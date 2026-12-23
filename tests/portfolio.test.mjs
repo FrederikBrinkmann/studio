@@ -71,7 +71,10 @@ test('datenschutz is complete and has no open placeholders', async () => {
   assert.match(html, /Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein/);
   assert.match(html, /href="\/rechnungen\/datenschutz"/);
   assert.match(html, /Webanalyse mit Umami/);
-  assert.match(html, /Stand: 20\. Dezember 2026/);
+  assert.match(html, /Plus Five Five, Inc\./);
+  assert.match(html, /EU-US Data Privacy Framework/);
+  assert.doesNotMatch(html, /Matrix/);
+  assert.match(html, /Stand: 23\. Dezember 2026/);
 });
 
 test('contact form links the privacy notice', async () => {

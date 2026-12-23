@@ -50,7 +50,7 @@ async function createRelay(t, handler) {
 
 function accept(response) {
   response.writeHead(202, { 'Content-Type': 'application/json' });
-  response.end('{"accepted":true,"encrypted":true}');
+  response.end('{"accepted":true}');
 }
 
 function request(body, ip = randomUUID()) {
@@ -73,12 +73,12 @@ test('reports the contact form unavailable when the relay is not configured', as
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
 });
 
-test('reports availability only when the relay confirms encrypted readiness', async (t) => {
+test('reports availability only when the relay confirms readiness', async (t) => {
   const socketPath = await createRelay(t, (request, response) => {
     assert.equal(request.method, 'GET');
     assert.equal(request.url, '/v1/health');
     response.writeHead(200, { 'Content-Type': 'application/json' });
-    response.end('{"ready":true,"encrypted":true}');
+    response.end('{"ready":true}');
   });
   configure(t, socketPath);
 
@@ -87,16 +87,25 @@ test('reports availability only when the relay confirms encrypted readiness', as
   assert.deepEqual(await response.json(), { available: true });
 });
 
-test('keeps the contact form unavailable unless relay readiness confirms encryption', async (t) => {
-  const socketPath = await createRelay(t, (_request, response) => {
-    response.writeHead(200, { 'Content-Type': 'application/json' });
-    response.end('{"ready":true,"encrypted":false}');
-  });
-  configure(t, socketPath);
+test('keeps the contact form unavailable unless the relay explicitly reports ready', async (t) => {
+  for (const [status, body] of [
+    [503, '{"ready":false}'],
+    [200, '{"ready":false}'],
+    [200, '{"ready":"true"}'],
+    [200, '{}'],
+    [200, 'null'],
+    [200, 'ready'],
+  ]) {
+    const socketPath = await createRelay(t, (_request, response) => {
+      response.writeHead(status, { 'Content-Type': 'application/json' });
+      response.end(body);
+    });
+    configure(t, socketPath);
 
-  const response = await GET();
-  assert.equal(response.status, 503);
-  assert.deepEqual(await response.json(), { available: false });
+    const response = await GET();
+    assert.equal(response.status, 503, body);
+    assert.deepEqual(await response.json(), { available: false });
+  }
 });
 
 test('sends a validated contact to the private Unix-socket relay', async (t) => {
@@ -217,16 +226,34 @@ test('bounds relay retries and logs no submitted content or relay response on fa
   assert.ok(!logged.includes('synthetic failure'));
 });
 
-test('rejects relay success unless end-to-end encryption is explicitly confirmed', async (t) => {
-  let calls = 0;
-  const socketPath = await createRelay(t, (_request, response) => {
-    calls += 1;
-    response.writeHead(202, { 'Content-Type': 'application/json' });
-    response.end('{"accepted":true,"encrypted":false}');
-  });
-  configure(t, socketPath);
-  t.mock.method(console, 'error', () => {});
+test('rejects relay success unless delivery is explicitly accepted', async (t) => {
+  for (const body of ['{"accepted":false}', '{"accepted":"true"}', '{}', 'null']) {
+    let calls = 0;
+    const socketPath = await createRelay(t, (_request, response) => {
+      calls += 1;
+      response.writeHead(202, { 'Content-Type': 'application/json' });
+      response.end(body);
+    });
+    configure(t, socketPath);
+    t.mock.method(console, 'error', () => {});
 
-  assert.equal((await POST(request(payload))).status, 502);
-  assert.equal(calls, 1);
+    assert.equal((await POST(request(payload))).status, 502, body);
+    assert.equal(calls, 1, body);
+  }
+});
+
+test('does not retry when the relay rejects a submission or rate-limits it', async (t) => {
+  for (const status of [400, 422, 429]) {
+    let calls = 0;
+    const socketPath = await createRelay(t, (_request, response) => {
+      calls += 1;
+      response.writeHead(status, { 'Content-Type': 'application/json' });
+      response.end('{"accepted":false}');
+    });
+    configure(t, socketPath);
+    t.mock.method(console, 'error', () => {});
+
+    assert.equal((await POST(request(payload))).status, 502, String(status));
+    assert.equal(calls, 1, String(status));
+  }
 });

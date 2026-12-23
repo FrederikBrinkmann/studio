@@ -42,10 +42,14 @@ export default function Datenschutz() {
         <p>
           Wir betreiben diese Website auf eigener Infrastruktur in unserem Büro
           in Kiel. Für den Betrieb der Website setzen wir keine
-          Auftragsverarbeiter ein. Die bei der Nutzung der Website anfallenden
-          Daten geben wir nicht an Dritte weiter, es sei denn, wir sind
-          gesetzlich dazu verpflichtet. Eine Übermittlung in Drittländer
-          außerhalb der EU bzw. des EWR findet nicht statt.
+          Auftragsverarbeiter ein. Eine Ausnahme bildet das Kontaktformular:
+          Nachrichten, die Sie uns darüber senden, stellen wir mithilfe des
+          E-Mail-Versanddienstes Resend zu, den wir als Auftragsverarbeiter
+          einsetzen; dabei werden Daten in die USA übermittelt (Einzelheiten
+          in Abschnitt 4). Im Übrigen geben wir die bei der Nutzung der
+          Website anfallenden Daten nicht an Dritte weiter, es sei denn, wir
+          sind gesetzlich dazu verpflichtet, und übermitteln sie nicht in
+          Drittländer außerhalb der EU bzw. des EWR.
         </p>
 
         <h2>3. Aufruf der Website und Server-Logdateien</h2>
@@ -86,19 +90,48 @@ export default function Datenschutz() {
 
         <h2>4. Kontaktformular</h2>
         <p>
-          Das Kontaktformular auf unserer Startseite ist derzeit deaktiviert;
-          über das Formular werden keine Nachrichten angenommen.
+          Über das Kontaktformular auf unserer Startseite können Sie uns eine
+          Nachricht senden. Dabei verarbeiten wir die von Ihnen eingegebenen
+          Angaben: Name, Unternehmen, E-Mail-Adresse und Nachricht (jeweils
+          Pflichtangaben) sowie gegebenenfalls Ihren Wunsch nach einem
+          Intro-Call. Wird das Formular als nicht verfügbar angezeigt, nimmt es
+          keine Nachrichten an.
         </p>
         <p>
-          Nach einer Aktivierung würden die von Ihnen eingegebenen Angaben
-          (Name, Unternehmen, E-Mail-Adresse, Nachricht und gegebenenfalls Ihr
-          Wunsch nach einem Intro-Call) an unseren Webserver übermittelt und
-          über einen lokalen Relay-Dienst in einen privaten Matrix-Raum
-          zugestellt. Der Relay-Dienst würde die Nachrichten vor dem Versand
-          Ende-zu-Ende verschlüsseln; ohne bestätigte Verschlüsselung würde
-          keine Nachricht zugestellt. Bevor wir diese Zustellung aktivieren, ergänzen wir diese
-          Datenschutzerklärung um Angaben zum Betreiber und Standort des
-          Matrix-Servers, zu etwaigen Empfängern und zur Speicherdauer.
+          Ihre Angaben werden verschlüsselt (HTTPS) an unseren Webserver in
+          Kiel übermittelt. Ein lokaler Weiterleitungsdienst auf diesem Server
+          prüft die Angaben erneut und stellt sie als E-Mail an unsere
+          Postfächer{" "}
+          <a href="mailto:martinmartin@raum5.tech">martinmartin@raum5.tech</a>{" "}
+          und <a href="mailto:fredfred@raum5.tech">fredfred@raum5.tech</a> zu.
+          Ihre E-Mail-Adresse tragen wir dabei als Antwortadresse ein, damit wir
+          Ihnen direkt antworten können. Die E-Mail ist nicht
+          Ende-zu-Ende-verschlüsselt; die Übertragung zwischen den beteiligten
+          Servern erfolgt verschlüsselt, soweit diese das unterstützen. Der
+          Weiterleitungsdienst speichert den Inhalt Ihrer Nachricht nicht; er
+          protokolliert nur eine zufällige Anfrage-Kennung, den Zustellstatus
+          und die Kennung der E-Mail beim Versanddienst und hält diese Kennung
+          zusammen mit einem Prüfwert höchstens 24 Stunden im Arbeitsspeicher,
+          um doppelte Zustellungen zu vermeiden.
+        </p>
+        <p>
+          Für den Versand der E-Mails setzen wir den Dienst Resend der Plus Five
+          Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA,
+          als Auftragsverarbeiter (Art. 28 DSGVO) ein. Unser Server übermittelt
+          Ihre Angaben dazu an die Programmierschnittstelle von Resend; Resend
+          verarbeitet Daten nach eigenen Angaben überwiegend in den USA. Der
+          Versand der E-Mails für unsere Domain raum5.tech erfolgt über die von
+          Resend als Unterauftragsverarbeiter eingesetzte Infrastruktur von
+          Amazon Web Services (Amazon SES) in der Region Irland (eu-west-1).
+        </p>
+        <p>
+          Für die Übermittlung in die USA stützen wir uns auf den
+          Angemessenheitsbeschluss der Europäischen Kommission zum
+          EU-US Data Privacy Framework (Art. 45 DSGVO), unter dem Resend nach
+          eigenen Angaben zertifiziert ist. Zusätzlich sieht der
+          Auftragsverarbeitungsvertrag von Resend für Übermittlungen aus der EU
+          die Standardvertragsklauseln der Europäischen Kommission vor (Art. 46
+          Abs. 2 lit. c DSGVO).
         </p>
         <p>
           Die Verarbeitung erfolgt zur Bearbeitung Ihrer Anfrage auf Grundlage
@@ -106,6 +139,14 @@ export default function Datenschutz() {
           eines Vertrags oder auf vorvertragliche Maßnahmen gerichtet ist,
           ansonsten auf Grundlage unseres berechtigten Interesses an der
           Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+        <p>
+          Die E-Mail mit Ihrer Anfrage bewahren wir in unseren Postfächern auf,
+          bis Ihre Anfrage abschließend bearbeitet ist; für die anschließende
+          Löschung und etwaige gesetzliche Aufbewahrungspflichten gilt
+          Abschnitt 5 entsprechend. Resend speichert die versandten E-Mails und
+          zugehörige Versand- und Zustelldaten nach seinen eigenen
+          Bedingungen.
         </p>
         <h3>Schutz vor Missbrauch</h3>
         <p>
@@ -298,7 +339,7 @@ export default function Datenschutz() {
         </p>
 
         <p className="mt-10 text-sm text-muted-foreground">
-          Stand: 20. Dezember 2026
+          Stand: 23. Dezember 2026
         </p>
       </div>
     </main>

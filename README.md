@@ -16,28 +16,47 @@ deploy that exact digest after its own checks. The container listens on port
 3000 and `GET /` is the readiness check. Publishing does not deploy to the
 server. For anonymous pulls, a package administrator must explicitly make the
 GHCR package public; repository visibility alone does not guarantee this.
-The contact form delivers submissions through a local relay to the private
-RAUM5 Matrix room. Configure `CONTACT_RELAY_SOCKET` with the absolute path of
-the relay's Unix socket in the protected server-side runtime environment; never
-put Matrix credentials or room IDs in Studio, this repository, or the client
-bundle. The relay is solely responsible for authenticating to Matrix and
-selecting the fixed contact room.
+The contact form delivers submissions as e-mail through a local relay on the
+server. The relay (`raum5-contact-relay.service`, not part of this repository)
+re-validates each submission and sends it through the Resend e-mail API to the
+two RAUM5 addresses published in the privacy notice, with the submitter's
+address as `Reply-To`. Configure `CONTACT_RELAY_SOCKET` with the absolute path
+of the relay's Unix socket; never put the Resend API key, sender or recipient
+configuration in Studio, this repository, or the client bundle. Studio only
+knows the socket path.
 
-Studio checks `GET /v1/health` on the same socket before displaying the form.
-The relay must return HTTP 200 with `{"ready":true,"encrypted":true}` only when
-the dedicated sender, encrypted room, and key distribution are ready; all other
-responses keep the form unavailable.
+Relay contract (HTTP over the Unix socket):
 
-Mount the directory containing the relay socket read-only into Studio. Restrict
-the socket to a dedicated group that includes only the relay and Studio
-container, and do not expose a TCP port. The relay contract is `POST /v1/contact`
-with JSON `{name, company, email, message, introCall}` and an `Idempotency-Key`
-header. It returns HTTP 202 with `{"accepted":true,"encrypted":true}` only after the
-relay confirms Matrix accepted an `m.room.encrypted` event; Studio fails closed
-if encryption is not explicitly confirmed. The relay must deduplicate repeated
-idempotency keys and never fall back to plaintext. Use an invite-only,
-end-to-end-encrypted room and verify its members and key distribution before
-enabling delivery.
+- `GET /v1/health` returns HTTP 200 with `{"ready":true}` only when delivery is
+  enabled and the relay's configuration and API key are valid. Any other status
+  or body (including a timeout or an unreachable socket) keeps the form
+  unavailable; `GET /api/contact` then answers 503 `{"available":false}`.
+- `POST /v1/contact` takes JSON `{name, company, email, message, introCall}`
+  and an `Idempotency-Key` header (a UUID). It returns HTTP 202 with
+  `{"accepted":true}` only after Resend accepted the e-mail. Studio fails
+  closed on any other response. 5xx responses (for example 502 when Resend
+  fails) are retried once with the same key; 4xx responses (400 invalid input,
+  422 key reused with different data, 429 relay rate limit) are not retried.
+  The relay deduplicates keys for 24 hours and forwards the key to Resend as
+  its idempotency key, so a retry never sends a second e-mail.
+
+The e-mail is not end-to-end encrypted; transport uses HTTPS to Resend and TLS
+between mail servers where supported. Update the privacy notice
+(`src/app/datenschutz/page.tsx`, section 4) whenever the provider, recipients,
+sending region or retention change.
+
+Server setup: the relay listens only on the socket in `/run/raum5-contact`
+(directory mode 0750, socket mode 0660, owner and group `raum5-contact`,
+GID 64010) and exposes no TCP port. Mount that directory read-only into the
+Studio container and add the group, for example in Compose:
+
+```yaml
+group_add: ["64010"]
+volumes:
+  - /run/raum5-contact:/run/raum5-contact:ro
+environment:
+  CONTACT_RELAY_SOCKET: /run/raum5-contact/relay.sock
+```
 
 The contact endpoint validates fields and size, has an in-memory per-IP limit
 of five submissions per 15 minutes, bounds relay request timeouts/retries, and
@@ -46,9 +65,8 @@ with the same idempotency key and a five-second timeout per attempt. Its
 `X-Real-IP` rate-limit key is held only as a
 pseudonymous hash in process memory; the reverse proxy must overwrite this
 header with the actual client address. Rate limiting is per process and is
-cleared on restart. The Matrix room retains submitted data according to its
-homeserver and room settings; confirm those settings and authorized room
-members before production use.
+cleared on restart. The relay additionally applies a global hourly and daily
+send limit.
 
 The Docker build context uses an allowlist and excludes environment files,
 keys, certificates, secret directories and archives. CI checks the context

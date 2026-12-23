@@ -34,5 +34,5 @@ test('root layout renders the footer and a self-hosted font', () => {
 test('privacy notice has no open placeholders', () => {
   const text = readFileSync(path.join(src, 'app/datenschutz/page.tsx'), 'utf8');
   assert.doesNotMatch(text, /noch zu prüfen|keine Zugriffsliste/i);
-  assert.match(text, /Stand: 20\. Dezember 2026/);
+  assert.match(text, /Stand: 23\. Dezember 2026/);
 });
